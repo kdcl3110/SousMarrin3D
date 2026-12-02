@@ -94,6 +94,15 @@ public class ShipVoice : MonoBehaviour
 
     void Update()
     {
+        // pause confort : silence complet, rien ne se déclenche
+        var cs = ComfortStop.Active;
+        if (cs && cs.IsStopped)
+        {
+            if (voiceSource && voiceSource.isPlaying) voiceSource.Stop();
+            obstacleTime = 0f;
+            return;
+        }
+
         // alarme de collision baissée pendant que la voix parle
         bool speaking = voiceSource && voiceSource.isPlaying;
         duck = Mathf.MoveTowards(duck, speaking ? duckAlarm : 1f, Time.deltaTime * 3f);

@@ -90,6 +90,16 @@ public class CollisionWarningSystem : MonoBehaviour
 
     void Update()
     {
+        // --- Pause confort : pas d'alarme dans l'espace calme ---
+        var cs = ComfortStop.Active;
+        if (cs && cs.IsStopped)
+        {
+            WarningLevel = 0f;
+            SetLights(false, 0f);
+            if (alarmSource && alarmSource.isPlaying) alarmSource.Stop();
+            return;
+        }
+
         // --- Sonder la distance au plus proche obstacle ---
         float minDist = warningDistance + 1f;
         Vector3 fwd = (rb != null && rb.linearVelocity.sqrMagnitude > 0.1f)

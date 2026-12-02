@@ -46,6 +46,8 @@ public class ExpoSession : MonoBehaviour
     public MapGuide guide;
     [Tooltip("Voix de bord (annonces parlées et alertes surface / bords).")]
     public ShipVoice voice;
+    [Tooltip("Décompte 5 → 0 devant le pilote juste avant la fin de la plongée.")]
+    public EndCountdown countdown;
 
     [Header("Petit écran d'annonces (au-dessus de la carte)")]
     public HoloDisplay annonce;
@@ -62,7 +64,13 @@ public class ExpoSession : MonoBehaviour
     public Graphic[] stepDots;
 
     public State Current { get; private set; } = State.Attente;
-    public float Remaining => Mathf.Max(0f, sessionDuration - (Time.time - sessionStart));
+    public float Remaining => Mathf.Max(0f, sessionDuration - (Now - sessionStart));
+
+    // Horloge de la session : elle S'ARRÊTE pendant la pause confort (chrono, étapes, carte, annonces gelés).
+    float pausedTotal, pauseBegan = -1f;
+    bool inResume, endAfterResume;
+    float Now => Time.time - pausedTotal - (pauseBegan >= 0f ? Time.time - pauseBegan : 0f);
+    bool Paused => comfortStop && comfortStop.IsStopped;
     public int Discovered => discovered.Count;
     public int TotalZones => fauna ? fauna.zones.Count : 0;
 
@@ -127,7 +135,6 @@ public class ExpoSession : MonoBehaviour
                        done = () => submarine && (Mathf.Abs(submarine.LeanInput) > 0.5f || Mathf.Abs(submarine.TwistInput) > 0.5f) },
             new Step { demo = TutorialStick.Demo.Pitch, instruction = pitchGesture, hint = "Le sous-marin plonge ou remonte.",
                        done = () => submarine && Mathf.Abs(submarine.PitchInput) > 0.5f },
-            new Step { demo = TutorialStick.Demo.Trigger, instruction = "Gâchette sous l'index,\nmaintenue : pause", hint = "Pour faire une pause à tout moment.\nInutile d'appuyer maintenant.", infoOnly = true, done = () => false },
         };
     }
 
@@ -142,6 +149,11 @@ public class ExpoSession : MonoBehaviour
     void Start()
     {
         if (annonce) annonce.Visible = false;
+        if (comfortStop)
+        {
+            comfortStop.Resumed += OnComfortResumed;
+            comfortStop.resumeMotionTarget = () => motionTarget;
+        }
         if (startDirectly) StartSession(); else Enter(State.Attente);
     }
 
@@ -149,17 +161,32 @@ public class ExpoSession : MonoBehaviour
 
     void Update()
     {
+        // ---- pause confort : l'horloge de la session s'arrête, rien n'avance tant qu'on est en pause
+        bool paused = Paused;
+        if (paused) { if (pauseBegan < 0f) pauseBegan = Time.time; }
+        else if (pauseBegan >= 0f) { pausedTotal += Time.time - pauseBegan; pauseBegan = -1f; }
+        // la pause n'a de sens que pendant la plongée (pas sur l'écran d'attente, pas une fois la plongée terminée)
+        if (comfortStop) comfortStop.allowStop = !endAfterResume &&
+            (Current == State.Bienvenue || Current == State.Tutoriel || Current == State.Mission || Current == State.Exploration);
+
         var kb = Keyboard.current;
         if (kb != null)
         {
+            if (paused)
+            {
+                // F4 pendant une pause : on sort proprement de la pause, puis écran de fin
+                if (kb.f4Key.wasPressedThisFrame && !endAfterResume) { endAfterResume = true; comfortStop.Resume(); }
+                return;
+            }
             if (kb.spaceKey.wasPressedThisFrame) StartSession();
             if (kb.f3Key.wasPressedThisFrame && (Current == State.Bienvenue || Current == State.Tutoriel)) Enter(State.Mission);
             if (kb.f4Key.wasPressedThisFrame) { if (Current == State.Fin) Enter(State.Attente); else if (Current != State.Attente) Enter(State.Fin); }
             if (kb.numpadPlusKey.wasPressedThisFrame || kb.equalsKey.wasPressedThisFrame) SetDuration(sessionDuration + 30f);
             if (kb.numpadMinusKey.wasPressedThisFrame || kb.minusKey.wasPressedThisFrame) SetDuration(sessionDuration - 30f);
         }
+        if (paused) return;
 
-        float inState = Time.time - stateStart;
+        float inState = Now - stateStart;
         switch (Current)
         {
             case State.Bienvenue:
@@ -179,7 +206,17 @@ public class ExpoSession : MonoBehaviour
                 if (inState > endScreenDuration) Enter(State.Attente);
                 break;
         }
-        if (Current != State.Attente && Current != State.Fin && Remaining <= 0f) Enter(State.Fin);
+        // décompte des 5 dernières secondes, devant le pilote
+        if (countdown)
+        {
+            if (Current == State.Exploration && Remaining <= 5f && Remaining > 0f) countdown.Show(Mathf.CeilToInt(Remaining));
+            else if (Current != State.Fin) countdown.Hide();
+        }
+        if (Current != State.Attente && Current != State.Fin && Remaining <= 0f)
+        {
+            if (countdown && Current == State.Exploration) countdown.Show(0);   // « 0 », puis l'écran de fin
+            Enter(State.Fin);
+        }
 
         // plateforme : au neutre entre deux joueurs (sauf si la pause confort la pilote déjà)
         if (!(comfortStop && comfortStop.IsStopped))
@@ -206,18 +243,19 @@ public class ExpoSession : MonoBehaviour
         }
         discovered.Clear(); currentZone = -1; warnedOneMinute = false; celebratedAll = false;
         if (minimap) minimap.ResetTrail();
-        sessionStart = Time.time;
+        sessionStart = Now;
         Enter(State.Bienvenue);
     }
 
     void Enter(State s)
     {
         Current = s;
-        stateStart = Time.time;
+        stateStart = Now;
         switch (s)
         {
             case State.Attente:
                 Freeze(true);
+                if (countdown) countdown.Hide();
                 if (guide) guide.SetMode(MapGuide.Mode.Off);
                 if (annonce) annonce.Visible = false;
                 Show("EXPLORATION SOUS-MARINE", "", "Installez-vous confortablement", "La plongée va bientôt commencer…", "", TutorialStick.Demo.Idle, -1);
@@ -266,7 +304,7 @@ public class ExpoSession : MonoBehaviour
 
     void BeginStep(int i)
     {
-        step = i; stepStart = Time.time; stepDoneAt = -1f; stepTimedOut = false;
+        step = i; stepStart = Now; stepDoneAt = -1f; stepTimedOut = false;
         var st = steps[i];
         Show("PRISE EN MAIN", $"ÉTAPE {i + 1} / {steps.Length}", st.instruction, st.hint, "", st.demo, i);
     }
@@ -275,24 +313,24 @@ public class ExpoSession : MonoBehaviour
     {
         if (step < 0 || step >= steps.Length) return;
         var st = steps[step];
-        float t = Time.time - stepStart;
+        float t = Now - stepStart;
         if (stepDoneAt < 0f)
         {
             if (!st.infoOnly && st.done())
             {
-                stepDoneAt = Time.time;
+                stepDoneAt = Now;
                 if (statusText) { statusText.text = "Bravo !"; statusText.color = DotDone; }
                 if (stick) stick.FlashSuccess();
                 MarkDot(step, DotDone);
             }
             else if (t > (st.infoOnly ? 4.5f : (st.timeout > 0f ? st.timeout : stepTimeout)))
             {
-                stepDoneAt = Time.time; stepTimedOut = true;
+                stepDoneAt = Now; stepTimedOut = true;
                 if (statusText && !st.infoOnly) { statusText.text = "On continue !"; statusText.color = Color.white; }
                 MarkDot(step, st.infoOnly ? DotDone : DotIdle * 1.6f);
             }
         }
-        else if (Time.time - stepDoneAt > (stepTimedOut ? 0.7f : 1.1f))
+        else if (Now - stepDoneAt > (stepTimedOut ? 0.7f : 1.1f))
         {
             if (step + 1 < steps.Length) BeginStep(step + 1);
             else Enter(State.Mission);
@@ -309,12 +347,12 @@ public class ExpoSession : MonoBehaviour
             lookTime = guide.IsLooking(16f) ? lookTime + Time.deltaTime : 0f;
             if ((inState > mapScreenMin && lookTime > 0.3f) || inState > Mathf.Max(12f, mapScreenMin + 4f))
             {
-                mapPhase = 1; mapPhaseStart = Time.time;
+                mapPhase = 1; mapPhaseStart = Now;
                 if (panel) panel.Visible = false;       // le grand écran s'efface : on voit le canyon
                 guide.SetMode(MapGuide.Mode.Explain);   // « VOUS » puis les zones qui s'allument une à une
             }
         }
-        else if (Time.time - mapPhaseStart > guide.explainDuration) Enter(State.Exploration);
+        else if (Now - mapPhaseStart > guide.explainDuration) Enter(State.Exploration);
     }
 
     void UpdateExploration()
@@ -326,7 +364,7 @@ public class ExpoSession : MonoBehaviour
             Toast("TEMPS", "Plus qu'une minute !", "1:00");
             if (voice) voice.Say("minute", true);
         }
-        if (Time.time > toastUntil)
+        if (Now > toastUntil)
         {
             if (annonce) annonce.Visible = false;
             else if (panel) panel.Visible = false;
@@ -356,7 +394,7 @@ public class ExpoSession : MonoBehaviour
     // Annonce en cours de jeu : petit écran au-dessus de la carte (le grand écran ne revient pas devant les yeux).
     void Toast(string title, string text, string detail)
     {
-        toastUntil = Time.time + 3.5f;
+        toastUntil = Now + 3.5f;
         if (annonce)
         {
             if (annonceTitle) annonceTitle.text = title;
@@ -384,7 +422,7 @@ public class ExpoSession : MonoBehaviour
             for (int i = 0; i < stepDots.Length; i++)
             {
                 if (!stepDots[i]) continue;
-                stepDots[i].gameObject.SetActive(Current == State.Tutoriel);
+                stepDots[i].gameObject.SetActive(Current == State.Tutoriel && steps != null && i < steps.Length);
                 if (Current == State.Tutoriel)
                     stepDots[i].color = i < activeDot ? stepDots[i].color : (i == activeDot ? DotOn : DotIdle);
             }
@@ -404,12 +442,32 @@ public class ExpoSession : MonoBehaviour
         else if (Current == State.Exploration)
         {
             int s = Mathf.CeilToInt(Remaining);
-            legend.text = $"Zones découvertes : {Discovered} / {TotalZones}        Temps restant : {s / 60}:{s % 60:00}";
+            legend.text = $"Zones : {Discovered} / {TotalZones}      Temps : {s / 60}:{s % 60:00}";
         }
         else legend.text = legendDefault;
     }
 
     // ------------------------------------------------------------------ sous-marin
+
+    // Reprise après la pause confort (appelé dans le noir) : le sous-marin et la plateforme retrouvent
+    // exactement l'état de l'étape en cours — ou l'écran de fin si l'opérateur l'a demandé pendant la pause.
+    void OnComfortResumed()
+    {
+        inResume = true;
+        if (endAfterResume) { endAfterResume = false; Enter(State.Fin); }
+        else ApplyStateControl();
+        inResume = false;
+    }
+
+    void ApplyStateControl()
+    {
+        switch (Current)
+        {
+            case State.Attente: case State.Fin: Freeze(true); break;
+            case State.Exploration: Freeze(false); break;
+            default: Hold(); break;   // Bienvenue, tutoriel, carte : immobile, commandes actives
+        }
+    }
 
     // Immobile mais commandes actives (tutoriel, carte) : plateforme au neutre, sous-marin figé.
     void Hold()
@@ -417,7 +475,7 @@ public class ExpoSession : MonoBehaviour
         motionTarget = tutorialPlatformMotion;   // le siège suit doucement l'inclinaison du sous-marin
         if (!submarine || !rb) return;
         submarine.holdPosition = true;
-        if (comfortStop && comfortStop.IsStopped) return; // la pause confort gère déjà le sous-marin
+        if (!inResume && comfortStop && comfortStop.IsStopped) return; // la pause confort gère déjà le sous-marin
         submarine.enabled = true;
         if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
         rb.isKinematic = true;
@@ -428,7 +486,7 @@ public class ExpoSession : MonoBehaviour
         motionTarget = frozen ? 0f : 1f;
         if (!submarine || !rb) return;
         submarine.holdPosition = false;
-        if (comfortStop && comfortStop.IsStopped) return; // la pause confort gère déjà le sous-marin
+        if (!inResume && comfortStop && comfortStop.IsStopped) return; // la pause confort gère déjà le sous-marin
         submarine.enabled = !frozen;
         if (frozen)
         {
@@ -454,7 +512,7 @@ public class ExpoSession : MonoBehaviour
         string txt = $"SESSION : {etat}\n" +
                      (Current != State.Attente && Current != State.Fin ? $"Temps restant : {s / 60}:{s % 60:00}    Zones : {Discovered}/{TotalZones}\n" : "\n") +
                      $"Durée de session : {d / 60}:{d % 60:00}\n\n" +
-                     "Espace : lancer   F3 : passer le tutoriel   F4 : terminer\n+ / − : durée (30 s)   F1 : pause   R : recentrer";
+                     "Espace : lancer   F3 : passer le tutoriel   F4 : terminer\n+ / − : durée (30 s)   F1 : pause (pendant la plongée)   R : recentrer";
         GUI.Box(new Rect(10, 10, 520, 150), txt, box);
     }
 }

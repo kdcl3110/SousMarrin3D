@@ -98,6 +98,22 @@ public class ComfortStop : MonoBehaviour
     /// <summary>Vrai dès que l'arrêt est engagé (utile pour d'autres scripts : UI, mode expo…).</summary>
     public bool IsStopped => state != State.Playing;
 
+    /// <summary>La pause confort de la scène (une seule).</summary>
+    public static ComfortStop Active { get; private set; }
+
+    /// <summary>La session d'expo autorise-t-elle la pause en ce moment ? (pas sur l'écran d'attente ni à la fin)
+    /// N'empêche jamais la REPRISE.</summary>
+    [System.NonSerialized] public bool allowStop = true;
+
+    /// <summary>Progression 0..1 de l'appui sur le bouton de pause (pour la jauge de la plaque « PAUSE »).</summary>
+    public float HoldProgress => state == State.Playing && allowStop && !holdConsumed ? Mathf.Clamp01(holdTimer / Mathf.Max(0.01f, holdToStop)) : 0f;
+
+    /// <summary>Appelé à la reprise, dans le noir, juste après la remise en route : la session réapplique son état
+    /// (immobile pendant le tutoriel, pilotage libre en exploration, figé à la fin…).</summary>
+    public event System.Action Resumed;
+    /// <summary>Intensité vers laquelle la plateforme remonte à la reprise (fournie par la session). Vide = 1.</summary>
+    public System.Func<float> resumeMotionTarget;
+
     const int PanelTexWidth = 1024;
     const int PanelTexHeight = 512;
 
@@ -131,6 +147,7 @@ public class ComfortStop : MonoBehaviour
 
     void Awake()
     {
+        Active = this;
         // Sécurité : jamais de plateforme "coupée" ou "gelée" en début de scène.
         MotionScale = 1f;
         FreezeTelemetry = false;
@@ -190,7 +207,7 @@ public class ComfortStop : MonoBehaviour
 
         if (!holdConsumed)
         {
-            if (state == State.Playing && holdTimer >= holdToStop)
+            if (state == State.Playing && allowStop && holdTimer >= holdToStop)
             {
                 holdConsumed = true; // il faudra relâcher avant de pouvoir reprendre
                 TriggerStop();
@@ -206,7 +223,7 @@ public class ComfortStop : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null && kb[operatorKey].wasPressedThisFrame)
         {
-            if (state == State.Playing) TriggerStop();
+            if (state == State.Playing) { if (allowStop) TriggerStop(); }
             else if (state == State.Stopped) Resume();
         }
     }
@@ -226,7 +243,7 @@ public class ComfortStop : MonoBehaviour
 
     public void TriggerStop()
     {
-        if (state == State.Playing) StartCoroutine(StopRoutine());
+        if (state == State.Playing && allowStop) StartCoroutine(StopRoutine());
     }
 
     public void Resume()
@@ -285,10 +302,12 @@ public class ComfortStop : MonoBehaviour
             rb.useGravity = savedGravity;
         }
         SetControllers(true);
+        // la session remet le sous-marin dans l'état qui correspond au moment présent
+        Resumed?.Invoke();
 
         // La plateforme reprend la télémétrie, avec une montée en puissance très progressive.
         FreezeTelemetry = false;
-        StartMotionRamp(1f);
+        StartMotionRamp(resumeMotionTarget != null ? Mathf.Clamp01(resumeMotionTarget()) : 1f);
         yield return null;
 
         yield return Fade(1f, 0f, fadeInDuration);
@@ -631,6 +650,7 @@ public class ComfortStop : MonoBehaviour
 
     void OnDestroy()
     {
+        if (Active == this) Active = null;
         MotionScale = 1f;
         FreezeTelemetry = false;
         if (state != State.Playing) AudioListener.volume = normalVolume;

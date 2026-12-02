@@ -46,6 +46,10 @@ public class JoystickMirror : MonoBehaviour
     [Tooltip("Couleur de la lueur d'un bouton enfoncé.")]
     public Color glowColor = new Color(0.25f, 0.85f, 1f) * 2.2f;
     [Tooltip("Vitesse d'enfoncement.")] public float buttonSpeed = 22f;
+    [Tooltip("Le bouton de pause garde une légère lueur orange tant que la pause est possible.")]
+    public bool pauseHintGlow = true;
+    public string pauseControl = "trigger";
+    public Color pauseHintColor = new Color(1f, 0.55f, 0.1f) * 1.6f;
 
     [Header("Chapeau chinois")]
     public Transform hat;
@@ -159,6 +163,18 @@ public class JoystickMirror : MonoBehaviour
             b.t = previewing ? (pressed(b) ? 1f : 0f) : Mathf.MoveTowards(b.t, pressed(b) ? 1f : 0f, kb);
             b.target.localPosition = b.restPos + b.pressOffset * b.t;
             b.target.localRotation = b.restRot * Quaternion.Euler(b.pressEuler * b.t);
+            // bouton de pause : légère lueur orange qui « respire » tant que la pause est possible
+            if (pauseHintGlow && b.t < 0.02f && !previewing)
+            {
+                var cs = ComfortStop.Active;
+                string pc = cs && !string.IsNullOrEmpty(cs.stopButtonName) ? cs.stopButtonName : pauseControl;
+                if (cs && cs.allowStop && !cs.IsStopped && b.control == pc)
+                {
+                    float breath = 0.5f + 0.5f * Mathf.Sin(Time.time * 1.7f);
+                    Glow(b.glow, 0.12f + 0.18f * breath, pauseHintColor);
+                    continue;
+                }
+            }
             Glow(b.glow, b.t);
         }
 
@@ -185,11 +201,13 @@ public class JoystickMirror : MonoBehaviour
         }
     }
 
-    void Glow(Renderer[] rs, float t)
+    void Glow(Renderer[] rs, float t) => Glow(rs, t, glowColor);
+
+    void Glow(Renderer[] rs, float t, Color color)
     {
         if (rs == null) return;
-        Color c = glowColor * t;
-        Color tint = new Color(glowColor.r, glowColor.g, glowColor.b, 1f);
+        Color c = color * t;
+        Color tint = new Color(color.r, color.g, color.b, 1f);
         float mx = Mathf.Max(tint.maxColorComponent, 1e-4f);
         tint = new Color(tint.r / mx, tint.g / mx, tint.b / mx, 1f);   // teinte de la lueur ramenée entre 0 et 1
         foreach (var r in rs)
