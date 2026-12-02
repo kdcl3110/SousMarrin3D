@@ -1,0 +1,4 @@
+Carte : anneau + « VOUS », 5 numéros de zone, 4 bords de cadre
+Vue : bas du grand écran 13,0° sous l'horizon, haut de la carte 13,0° (carte à 0,67 m, 0,53 × 0,239 m)
+Chevrons : centre 13,0° sous l'horizon à 0,55 m, écart 2,5° (24 mm)
+Annonces : 0,30 × 0,049 m, 10,3° sous l'horizon, juste au-dessus de la carte

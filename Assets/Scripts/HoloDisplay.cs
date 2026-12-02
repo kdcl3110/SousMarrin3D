@@ -20,6 +20,9 @@ public class HoloDisplay : MonoBehaviour
     [Tooltip("Vitesse d'apparition / disparition (par seconde).")]
     public float fadeSpeed = 3f;
 
+    [Tooltip("Écran visible au lancement du jeu.")]
+    public bool startVisible = true;
+
     public bool Visible { get; set; } = true;
     public float Opacity { get; private set; }
 
@@ -41,6 +44,7 @@ public class HoloDisplay : MonoBehaviour
         renderCamera.stereoTargetEye = StereoTargetEyeMask.None;
         renderCamera.targetTexture = rt;
         renderCamera.enabled = true;
+        Visible = startVisible;
         mat = display.material;
         mat.SetTexture("_MainTex", rt);
         Opacity = Visible ? maxOpacity : 0f;

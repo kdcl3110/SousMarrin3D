@@ -1,0 +1,58 @@
+Surface : FaunaZoneManager 58,80 | Alarme 58,80 (marge 1,5 m, ignorer True) | Carte 58,80 | Sous-marin 58,80
+Sous-marin : position (7.05, 41.63, -60.98) → profondeur 17,2 m ; limites douces min 3 m + 5 m
+Alarme : alerte 5 m, critique 3 m, masque -1, forwardBias 0,5
+
+== Objets dont le nom évoque l'eau / le ciel ==
+  Joystick_Demo/Plateau/Pivot_Manche/Chapeau  pos.y -3198,29  actif True  rendu -3198,5..-3198,1  colliders []  calque UI
+  Environment/Environment_SkySphere/SM_SkySphere  pos.y 36,88  actif True  rendu 36,9..36,9  colliders []  calque Default
+  S_UnderwaterAmbience_A  pos.y 3,60  actif True  rendu —  colliders []  calque Default
+  CockpitEquipments_Joystick/Manche_Droit/Support_Manche/Plateau  pos.y 41,45  actif True  rendu 41,4..41,5  colliders []  calque Default
+  WaterPlane  pos.y 58,80  actif True  rendu 58,8..58,8  colliders [BoxCollider 58,8..58,8]  calque Default
+  Accueil_Rendu/Joystick_Demo/Plateau/Socle_Anneau  pos.y -3202,02  actif True  rendu -3202,7..-3201,3  colliders []  calque UI
+  Environment/Environment_SkySphere  pos.y 36,88  actif True  rendu —  colliders []  calque Default
+  Environment/Environment_WaterPlane  pos.y 55,83  actif True  rendu —  colliders [BoxCollider 55,8..55,8]  calque Default
+  Lighting/SkyboxSphere  pos.y 0,00  actif True  rendu -500,0..500,0  colliders []  calque Default
+  CockpitEquipments_Joystick/Manche_Droit/Modele/Socle_Anneau  pos.y 41,49  actif True  rendu 41,5..41,5  colliders []  calque Default
+  Manche_Droit/Pivot_Manche/Poignee/Chapeau  pos.y 41,67  actif True  rendu 41,7..41,7  colliders []  calque Default
+  Manche_Droit/Pivot_Manche/Poignee/Chapeau_Anneau  pos.y 41,67  actif True  rendu 41,7..41,7  colliders []  calque Default
+  S_UnderwaterAmbience_B  pos.y 39,96  actif True  rendu —  colliders []  calque Default
+  Joystick_Demo/Plateau/Pivot_Manche/Chapeau_Anneau  pos.y -3198,34  actif True  rendu -3198,5..-3198,2  colliders []  calque UI
+  Accueil_Rendu/Joystick_Demo/Plateau  pos.y -3202,75  actif True  rendu —  colliders []  calque UI
+  Lighting/CausticDecal  pos.y 30,38  actif True  rendu -12,1..72,9  colliders []  calque Default
+  MiniMap_Rendu/Carte/Guide_Anneau  pos.y -2999,76  actif False  rendu —  colliders []  calque UI
+
+== Colliders solides dont le haut dépasse 46,8 (12 m sous la surface) ==
+  Environment/Environment_WaterPlane  BoxCollider  y 55,8..55,8  taille 700×700  calque Default
+  WaterPlane  BoxCollider  y 58,8..58,8  taille 500×500  calque Default
+  Rocks/Rock_C_MidSand/SM_Rock_C_MidSand_2  MeshCollider  y -9,8..55,5  taille 73×85  calque Default
+  Rocks/Rock_C/SM_Rock_C_16  MeshCollider  y -16,8..56,7  taille 72×84  calque Default
+  Rocks/Rock_C/SM_Rock_C_13_Z2  MeshCollider  y -23,1..46,9  taille 73×81  calque Default
+  Rocks/Rock_C/SM_Rock_C_17  MeshCollider  y -12,8..50,4  taille 70×82  calque Default
+  Rocks/Rock_C/SM_Rock_C_12_Z2  MeshCollider  y -17,3..52,7  taille 74×78  calque Default
+  Rocks/Rock_C/SM_Rock_C_15  MeshCollider  y -13,5..60,0  taille 81×70  calque Default
+  Rocks/Rock_C/SM_Rock_C_18  MeshCollider  y -16,2..53,9  taille 83×68  calque Default
+  Rocks/Rock_C/SM_Rock_C_16_Z2  MeshCollider  y -21,7..51,8  taille 81×67  calque Default
+  Rocks/Rock_C/SM_Rock_C_15_Z2  MeshCollider  y -18,4..55,1  taille 70×78  calque Default
+  Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_4  MeshCollider  y -14,5..53,6  taille 78×69  calque Default
+  Rocks/Rock_C/SM_Rock_C_12  MeshCollider  y -23,6..57,2  taille 74×68  calque Default
+  Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_5  MeshCollider  y -12,8..50,4  taille 83×60  calque Default
+  Rocks/Rock_C_MidSand/SM_Rock_C_MidSand_2_Z2  MeshCollider  y -20,7..64,3  taille 73×67  calque Default
+  Rocks/Rock_C/SM_Rock_C_13  MeshCollider  y -29,4..51,4  taille 73×63  calque Default
+  Rocks/Rock_C/SM_Rock_C_11  MeshCollider  y -14,3..58,5  taille 66×66  calque Default
+  Rocks/Rock_C/SM_Rock_C_28  MeshCollider  y 11,6..57,1  taille 49×63  calque Default
+  Rocks/Rock_C/SM_Rock_C_27_Z2  MeshCollider  y -1,4..48,4  taille 48×53  calque Default
+  Rocks/Rock_C/SM_Rock_C_27  MeshCollider  y -5,6..58,1  taille 54×46  calque Default
+  Rocks/Rock_C/SM_Rock_C_28_Z2  MeshCollider  y -1,1..62,5  taille 51×43  calque Default
+  Rocks/Rock_A/SM_Rock_A_27  MeshCollider  y 0,5..56,8  taille 44×37  calque Default
+  Rocks/Rock_A/SM_Rock_A_27_Z2  MeshCollider  y -0,1..55,1  taille 41×37  calque Default
+  Rocks/Rock_C_MidSand/SM_Rock_C_MidSand_3  MeshCollider  y 17,0..49,2  taille 31×42  calque Default
+  Rocks/Rock_C_MidSand/SM_Rock_C_MidSand_3_Z2  MeshCollider  y 7,2..48,9  taille 35×36  calque Default
+  Plants/Coral_A/SM_Coral_A_58_Z2  SphereCollider  y 47,9..48,6  taille 1×1  calque Default
+
+== Simulation des sondes de l'alarme (orientation : nez vers +Z, à plat) ==
+  à 3 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  à 5 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  à 7 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  à 9 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  Directions des sondes qui déclenchent : 
+  Objets touchés (les plus fréquents) :

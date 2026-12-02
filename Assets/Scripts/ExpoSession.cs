@@ -5,7 +5,10 @@ using UnityEngine.UI;
 
 /// <summary>
 /// SESSION D'EXPO — enchaîne, pour chaque visiteur :
-///   Attente → Bienvenue → Prise en main guidée (5 étapes) → Mission → Exploration (temps limité) → Fin → Attente.
+///   Attente → Bienvenue → Prise en main guidée (5 étapes) → Carte (« Mission ») → Exploration (temps limité) → Fin → Attente.
+/// Pendant Bienvenue, le tutoriel et la carte, le sous-marin reste IMMOBILE (les commandes répondent quand même) :
+/// on ne roule pas avec un grand écran devant les yeux. Il est lâché au début de l'exploration.
+/// Les annonces en cours de jeu (nouvelle zone, dernière minute) s'affichent sur un petit écran AU-DESSUS DE LA CARTE.
 ///
 /// Opérateur (clavier du PC) :
 ///   Espace = lancer une session · F3 = passer le tutoriel · F4 = terminer la session
@@ -27,6 +30,10 @@ public class ExpoSession : MonoBehaviour
     [Range(0.2f, 1f)] public float tutorialSpeedFactor = 0.5f;
     [Tooltip("Une étape non réussie passe d'elle-même après ce délai (s).")]
     public float stepTimeout = 8f;
+    [Tooltip("Durée minimale de l'écran « VOTRE CARTE » (s), même si le joueur regarde déjà la carte.")]
+    public float mapScreenMin = 5f;
+    [Tooltip("Mouvements de la plateforme pendant le tutoriel (0 = immobile, 1 = normal) : le siège suit doucement l'inclinaison du sous-marin.")]
+    [Range(0f, 1f)] public float tutorialPlatformMotion = 0.3f;
 
     [Header("Références")]
     public SubmarineController submarine;
@@ -35,6 +42,16 @@ public class ExpoSession : MonoBehaviour
     public ComfortStop comfortStop;
     public HoloDisplay panel;
     public TutorialStick stick;
+    [Tooltip("Guide visuel vers la carte (flèches, anneau « VOUS », zones qui s'allument).")]
+    public MapGuide guide;
+    [Tooltip("Voix de bord (annonces parlées et alertes surface / bords).")]
+    public ShipVoice voice;
+
+    [Header("Petit écran d'annonces (au-dessus de la carte)")]
+    public HoloDisplay annonce;
+    public Text annonceTitle;
+    public Text annonceText;
+    public Text annonceDetail;
 
     [Header("Textes de l'écran")]
     public Text titleText;
@@ -66,6 +83,7 @@ public class ExpoSession : MonoBehaviour
     float nextLegend;
     Step[] steps;
     float motionTarget = 0f;
+    int mapPhase; float mapPhaseStart, lookTime;
 
     static readonly Color DotIdle = new Color(1f, 1f, 1f, 0.25f);
     static readonly Color DotOn = new Color(1f, 0.6f, 0.15f, 1f);
@@ -123,6 +141,7 @@ public class ExpoSession : MonoBehaviour
 
     void Start()
     {
+        if (annonce) annonce.Visible = false;
         if (startDirectly) StartSession(); else Enter(State.Attente);
     }
 
@@ -150,7 +169,7 @@ public class ExpoSession : MonoBehaviour
                 UpdateTutorial();
                 break;
             case State.Mission:
-                if (inState > 6f) Enter(State.Exploration);
+                UpdateMap(inState);
                 UpdateZones(false);
                 break;
             case State.Exploration:
@@ -199,11 +218,13 @@ public class ExpoSession : MonoBehaviour
         {
             case State.Attente:
                 Freeze(true);
+                if (guide) guide.SetMode(MapGuide.Mode.Off);
+                if (annonce) annonce.Visible = false;
                 Show("EXPLORATION SOUS-MARINE", "", "Installez-vous confortablement", "La plongée va bientôt commencer…", "", TutorialStick.Demo.Idle, -1);
                 break;
             case State.Bienvenue:
-                Freeze(false);
-                SetSpeed(tutorialSpeedFactor);
+                Hold();                                   // immobile : les commandes répondent, le sous-marin ne bouge pas
+                if (guide) guide.SetMode(MapGuide.Mode.Off);
                 if (submarine) submarine.RecenterView();
                 Show("BIENVENUE À BORD", "", "Vous êtes le pilote\nde ce sous-marin", "Suivez les instructions pour prendre les commandes.", "", TutorialStick.Demo.Idle, -1);
                 break;
@@ -211,17 +232,31 @@ public class ExpoSession : MonoBehaviour
                 BeginStep(0);
                 break;
             case State.Mission:
-                SetSpeed(1f);
-                int min = Mathf.Max(1, Mathf.RoundToInt(Remaining / 60f));
-                Show("VOTRE MISSION", "", $"Découvrez les {Mathf.Max(1, TotalZones)} zones\ndu canyon",
-                     $"Aidez-vous de la carte sous vos yeux.\nVous avez environ {min} minute{(min > 1 ? "s" : "")}.", "", TutorialStick.Demo.Idle, -1);
+                // la carte : de grosses flèches poussent le regard vers le bas, presque sans texte
+                Hold();
+                mapPhase = 0; lookTime = 0f;
+                if (guide)
+                {
+                    Show("", "", "", "", "", TutorialStick.Demo.Idle, -1);
+                    guide.SetMode(MapGuide.Mode.Attract);
+                }
+                if (voice) voice.Say("carte", true);
+                else Show("VOTRE CARTE", "", "Regardez la carte\nsous vos yeux", "", "", TutorialStick.Demo.Idle, -1);
                 break;
             case State.Exploration:
                 if (panel) panel.Visible = false;
+                if (guide) guide.SetMode(MapGuide.Mode.Off);
+                SetSpeed(1f);
+                Freeze(false);                            // c'est parti : le sous-marin est lâché
+                Toast("C'EST PARTI !", "Explorez le canyon", $"0 / {Mathf.Max(1, TotalZones)}");
+                if (voice) voice.Say("depart", true);
                 break;
             case State.Fin:
                 Freeze(true);
                 SetSpeed(1f);
+                if (guide) guide.SetMode(MapGuide.Mode.Off);
+                if (annonce) annonce.Visible = false;
+                if (voice) voice.Say("fin", true);
                 string bilan = TotalZones > 0 ? $"Zones découvertes : {Discovered} / {TotalZones}" : "Plongée terminée";
                 Show(Discovered >= TotalZones && TotalZones > 0 ? "MISSION ACCOMPLIE !" : "BRAVO !", "", bilan,
                      "Merci d'avoir piloté !\nVous pouvez retirer le casque.", "", TutorialStick.Demo.Idle, -1);
@@ -264,15 +299,38 @@ public class ExpoSession : MonoBehaviour
         }
     }
 
+    void UpdateMap(float inState)
+    {
+        if (!guide) { if (inState > 6f) Enter(State.Exploration); return; }
+        if (mapPhase == 0)
+        {
+            // l'écran « VOTRE CARTE » reste au moins mapScreenMin secondes, même si le joueur regarde déjà la carte ;
+            // ensuite on passe dès qu'il la regarde (ou après 12 s)
+            lookTime = guide.IsLooking(16f) ? lookTime + Time.deltaTime : 0f;
+            if ((inState > mapScreenMin && lookTime > 0.3f) || inState > Mathf.Max(12f, mapScreenMin + 4f))
+            {
+                mapPhase = 1; mapPhaseStart = Time.time;
+                if (panel) panel.Visible = false;       // le grand écran s'efface : on voit le canyon
+                guide.SetMode(MapGuide.Mode.Explain);   // « VOUS » puis les zones qui s'allument une à une
+            }
+        }
+        else if (Time.time - mapPhaseStart > guide.explainDuration) Enter(State.Exploration);
+    }
+
     void UpdateExploration()
     {
         UpdateZones(true);
         if (!warnedOneMinute && Remaining <= 60f && Remaining > 0f)
         {
             warnedOneMinute = true;
-            Toast("PLUS QU'UNE MINUTE !", "Profitez-en pour explorer encore un peu.");
+            Toast("TEMPS", "Plus qu'une minute !", "1:00");
+            if (voice) voice.Say("minute", true);
         }
-        if (panel && Time.time > toastUntil) panel.Visible = false;
+        if (Time.time > toastUntil)
+        {
+            if (annonce) annonce.Visible = false;
+            else if (panel) panel.Visible = false;
+        }
     }
 
     void UpdateZones(bool announce)
@@ -289,15 +347,26 @@ public class ExpoSession : MonoBehaviour
         if (Discovered >= TotalZones && !celebratedAll)
         {
             celebratedAll = true;
-            Toast("TOUTES LES ZONES DÉCOUVERTES !", $"{fauna.zones[zi].name}\nBravo ! Continuez à explorer.");
+            Toast("BRAVO ! TOUTES LES ZONES", fauna.zones[zi].name, $"{Discovered} / {TotalZones}");
+            if (voice) voice.Say("toutes", true);
         }
-        else Toast("NOUVELLE ZONE", $"{fauna.zones[zi].name}\nZones découvertes : {Discovered} / {TotalZones}");
+        else Toast("NOUVELLE ZONE", fauna.zones[zi].name, $"{Discovered} / {TotalZones}");   // bandeau seulement, pas de voix
     }
 
-    void Toast(string title, string text)
+    // Annonce en cours de jeu : petit écran au-dessus de la carte (le grand écran ne revient pas devant les yeux).
+    void Toast(string title, string text, string detail)
     {
-        Show(title, "", text, "", "", TutorialStick.Demo.Idle, -1);
-        toastUntil = Time.time + 4f;
+        toastUntil = Time.time + 3.5f;
+        if (annonce)
+        {
+            if (annonceTitle) annonceTitle.text = title;
+            if (annonceText) annonceText.text = text;
+            if (annonceDetail) annonceDetail.text = detail;
+            annonce.Visible = true;
+            return;
+        }
+        if (panel) panel.Visible = true;
+        Show(title, "", string.IsNullOrEmpty(detail) ? text : text + "\n" + detail, "", "", TutorialStick.Demo.Idle, -1);
     }
 
     // ------------------------------------------------------------------ affichage
@@ -330,7 +399,9 @@ public class ExpoSession : MonoBehaviour
     {
         if (!legend || Time.unscaledTime < nextLegend) return;
         nextLegend = Time.unscaledTime + 0.25f;
-        if (Current == State.Exploration || Current == State.Mission)
+        if (Current == State.Mission)
+            legend.text = $"{Mathf.Max(1, TotalZones)} zones à découvrir";
+        else if (Current == State.Exploration)
         {
             int s = Mathf.CeilToInt(Remaining);
             legend.text = $"Zones découvertes : {Discovered} / {TotalZones}        Temps restant : {s / 60}:{s % 60:00}";
@@ -340,10 +411,23 @@ public class ExpoSession : MonoBehaviour
 
     // ------------------------------------------------------------------ sous-marin
 
+    // Immobile mais commandes actives (tutoriel, carte) : plateforme au neutre, sous-marin figé.
+    void Hold()
+    {
+        motionTarget = tutorialPlatformMotion;   // le siège suit doucement l'inclinaison du sous-marin
+        if (!submarine || !rb) return;
+        submarine.holdPosition = true;
+        if (comfortStop && comfortStop.IsStopped) return; // la pause confort gère déjà le sous-marin
+        submarine.enabled = true;
+        if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+        rb.isKinematic = true;
+    }
+
     void Freeze(bool frozen)
     {
         motionTarget = frozen ? 0f : 1f;
         if (!submarine || !rb) return;
+        submarine.holdPosition = false;
         if (comfortStop && comfortStop.IsStopped) return; // la pause confort gère déjà le sous-marin
         submarine.enabled = !frozen;
         if (frozen)

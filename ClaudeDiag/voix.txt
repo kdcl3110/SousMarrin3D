@@ -1,0 +1,13 @@
+Voix de bord installée sur Submarine ; alarme de collision reliée ; session reliée ; bip sonar ok ; écouteur audio Main Camera
+  surface_1  5,7 s  délai 20 s  priorité 2
+  surface_2  5,3 s  délai 20 s  priorité 2
+  bord_1     4,2 s  délai 20 s  priorité 2
+  bord_2     3,8 s  délai 20 s  priorité 2
+  hors_zone  3,5 s  délai 12 s  priorité 3
+  obstacle   3,0 s  délai 30 s  priorité 2
+  carte      2,7 s  délai 0 s  priorité 4
+  depart     5,0 s  délai 0 s  priorité 4
+  toutes     3,6 s  délai 0 s  priorité 5
+  minute     2,7 s  délai 0 s  priorité 4
+  fin        3,6 s  délai 0 s  priorité 5
+Limites douces : actives — profondeur mini 3 m (+5 m de freinage), bords 6 m

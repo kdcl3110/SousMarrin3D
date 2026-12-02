@@ -59,6 +59,44 @@ public class SubmarineController : MonoBehaviour
     [Tooltip("Permet de piloter au clavier si aucun joystick (I/K tangage, J/L cap, U/O gaz, R recentrer).")]
     public bool enableKeyboardFallback = true;
 
+    /// <summary>
+    /// Sous-marin immobile mais commandes actives (tutoriel) : les entrées sont lues (gaz, manche, recentrage),
+    /// le sous-marin ne bouge pas. Piloté par la session d'expo.
+    /// </summary>
+    [System.NonSerialized] public bool holdPosition;
+    [Header("Sous-marin immobile (tutoriel) : il se penche en douceur avec le manche")]
+    [Tooltip("Tangage max quand on pousse / tire le manche (°).")]
+    public float tutorialPitchTilt = 5f;
+    [Tooltip("Le nez pivote un peu quand on tourne (°).")]
+    public float tutorialYawTilt = 4f;
+    [Tooltip("Inclinaison dans le virage (°).")]
+    public float tutorialRollTilt = 6f;
+    [Tooltip("Temps pour atteindre l'inclinaison (s) : plus long = plus doux, comme en conduite.")]
+    public float tutorialTiltTime = 0.9f;
+    float holdP, holdY, holdR, holdPv, holdYv, holdRv;
+
+    [Header("Limites douces (surface et bords de la carte)")]
+    [Tooltip("Le sous-marin est freiné et ramené en douceur au lieu de crever la surface ou de sortir du canyon.")]
+    public bool softLimits = true;
+    [Tooltip("Hauteur de la surface (Y monde). Lue dans FaunaZoneManager au démarrage.")]
+    public float surfaceY = 58.8f;
+    [Tooltip("Profondeur minimale (m) : on ne remonte pas plus haut.")]
+    public float minDepth = 3f;
+    [Tooltip("Épaisseur de la zone où le sous-marin commence à être freiné vers le haut (m).")]
+    public float surfaceSoftZone = 5f;
+    [Tooltip("Zone jouable (X/Z monde). Lue sur la mini-map au démarrage.")]
+    public Vector2 playMinXZ = new Vector2(-23.25f, -68f), playMaxXZ = new Vector2(23.25f, 118f);
+    [Tooltip("Distance au bord (m) où le sous-marin commence à être retenu.")]
+    public float edgeSoftZone = 6f;
+    [Tooltip("Force de rappel max (m/s²) — plus forte que la poussée pour qu'on ne puisse pas forcer le passage.")]
+    public float limitPush = 11f;
+
+    /// <summary>0 = loin de la surface, 1 = à la profondeur minimale (au-delà : &gt; 1).</summary>
+    public float SurfaceProximity { get; private set; }
+    /// <summary>0 = loin des bords, 1 = sur le bord de la zone jouable (au-delà : &gt; 1).</summary>
+    public float EdgeProximity { get; private set; }
+    public bool OutsidePlayArea { get; private set; }
+
     [Header("Recentrage automatique")]
     [Tooltip("Place automatiquement les yeux du joueur sur le repère du siège au démarrage, quelle que soit sa position réelle sur la chaise.")]
     public bool recenterOnStart = true;
@@ -104,6 +142,10 @@ public class SubmarineController : MonoBehaviour
 
     System.Collections.IEnumerator Start()
     {
+        var fz = FindAnyObjectByType<FaunaZoneManager>();
+        if (fz) surfaceY = fz.waterSurfaceY;
+        var mm = FindAnyObjectByType<CockpitMinimap>();
+        if (mm) { playMinXZ = mm.playMinXZ; playMaxXZ = mm.playMaxXZ; }
         if (!recenterOnStart) yield break;
         yield return new WaitForSeconds(recenterDelay);
         // position seulement : on ne tourne pas la vue si le joueur regarde ailleurs à cet instant
@@ -124,6 +166,25 @@ public class SubmarineController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (holdPosition)
+        {
+            if (!rb.isKinematic)
+            {
+                rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero;
+                rb.isKinematic = true;
+            }
+            // Immobile, mais le sous-marin se penche avec le manche (on voit que les commandes répondent) :
+            // inclinaison autour de la position de départ, qui revient au neutre quand on lâche le manche.
+            // entrées sans marche (pas de zone morte « en escalier ») puis amorties : départ et arrêt progressifs
+            float ip = Soft(invertPitch ? -pitchAxis : pitchAxis), iy = Soft(yawAxis);
+            float dt = Time.fixedDeltaTime, st = Mathf.Max(0.05f, tutorialTiltTime);
+            holdP = Mathf.SmoothDamp(holdP, ip * tutorialPitchTilt, ref holdPv, st, Mathf.Infinity, dt);
+            holdY = Mathf.SmoothDamp(holdY, iy * tutorialYawTilt, ref holdYv, st, Mathf.Infinity, dt);
+            holdR = Mathf.SmoothDamp(holdR, -iy * tutorialRollTilt, ref holdRv, st, Mathf.Infinity, dt);
+            rb.MoveRotation(Quaternion.Euler(currentPitch + holdP, currentYaw + holdY, currentRoll + holdR));
+            return;
+        }
+
         // --- Rotation (construite explicitement : jamais de tonneau involontaire) ---
         currentYaw   += Dz(yawAxis) * yawSpeed * Time.fixedDeltaTime;
 
@@ -142,9 +203,56 @@ public class SubmarineController : MonoBehaviour
         float thrust01 = Mathf.Clamp01(throttleInput);
         rb.AddRelativeForce(Vector3.forward * thrust01 * thrustPower, ForceMode.Acceleration);
 
+        // --- Limites douces : surface et bords ---
+        if (softLimits) ApplySoftLimits();
+
         // --- Plafond de vitesse ---
         Vector3 v = rb.linearVelocity;            // ancienne API Unity : rb.velocity
         if (v.magnitude > maxSpeed) rb.linearVelocity = v.normalized * maxSpeed;
+    }
+
+    // Comme un amortisseur : plus on s'approche de la limite, plus on est freiné puis ramené.
+    // Jamais de mur sec, jamais de blocage : le joueur peut toujours repartir dans l'autre sens.
+    void ApplySoftLimits()
+    {
+        float dt = Time.fixedDeltaTime;
+        Vector3 p = rb.position, v = rb.linearVelocity;
+
+        // ---- surface : on ne remonte pas au-dessus de minDepth
+        float depth = surfaceY - p.y;
+        float ks = Mathf.Clamp((minDepth + surfaceSoftZone - depth) / Mathf.Max(0.1f, surfaceSoftZone), 0f, 2f);
+        SurfaceProximity = ks;
+        if (ks > 0f)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, ks)) + Mathf.Max(0f, ks - 1f);
+            if (v.y > 0f) v.y = Mathf.MoveTowards(v.y, 0f, k * 6f * dt);   // la montée s'essouffle
+            v.y -= k * limitPush * 0.35f * dt;                             // puis on redescend doucement
+            // le nez se remet doucement à plat s'il pointe vers le haut (tangage négatif = nez en haut)
+            if (currentPitch < 0f) currentPitch = Mathf.MoveTowards(currentPitch, 0f, k * 25f * dt);
+        }
+
+        // ---- bords de la zone jouable (X et Z)
+        float ke = 0f;
+        Vector3 inward = Vector3.zero;
+        void Axis(float pos, float min, float max, Vector3 axis)
+        {
+            float dMin = pos - min, dMax = max - pos;
+            if (dMin < edgeSoftZone) { float k = (edgeSoftZone - dMin) / edgeSoftZone; inward += axis * k; ke = Mathf.Max(ke, k); }
+            if (dMax < edgeSoftZone) { float k = (edgeSoftZone - dMax) / edgeSoftZone; inward -= axis * k; ke = Mathf.Max(ke, k); }
+        }
+        Axis(p.x, playMinXZ.x, playMaxXZ.x, Vector3.right);
+        Axis(p.z, playMinXZ.y, playMaxXZ.y, Vector3.forward);
+        EdgeProximity = ke;
+        OutsidePlayArea = p.x < playMinXZ.x || p.x > playMaxXZ.x || p.z < playMinXZ.y || p.z > playMaxXZ.y;
+        if (ke > 0f)
+        {
+            Vector3 n = inward.normalized;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, ke)) + Mathf.Max(0f, ke - 1f) * 2f;
+            float outward = -Vector3.Dot(v, n);                               // vitesse vers l'extérieur
+            if (outward > 0f) v += n * Mathf.Min(outward, k * 8f * dt);       // on freine la sortie
+            v += n * (k * limitPush * 0.5f * dt);                             // puis on ramène vers le canyon
+        }
+        rb.linearVelocity = v;
     }
 
     void ReadInputs()
@@ -246,6 +354,7 @@ public class SubmarineController : MonoBehaviour
         transform.SetPositionAndRotation(position, rotation);
         Vector3 e = rotation.eulerAngles;
         currentYaw = e.y; currentPitch = 0f; currentRoll = 0f;
+        holdP = holdY = holdR = holdPv = holdYv = holdRv = 0f;
         kbThrottle = 0f;
     }
 
@@ -268,4 +377,6 @@ public class SubmarineController : MonoBehaviour
     }
 
     float Dz(float v) => Mathf.Abs(v) < deadzone ? 0f : v;
+    // zone morte continue (0 au centre, puis progressif jusqu'à 1) : pas d'à-coup à la sortie de la zone morte
+    float Soft(float v) => Mathf.Sign(v) * Mathf.Clamp01((Mathf.Abs(v) - deadzone) / Mathf.Max(1e-3f, 1f - deadzone));
 }

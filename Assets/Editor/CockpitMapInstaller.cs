@@ -33,7 +33,7 @@ public static class CockpitMapInstaller
     static readonly Vector3 RenderOrigin = new Vector3(0f, -3000f, 0f); // hors de portée de la caméra du joueur (far = 1000)
 
     // Écran holographique : taille et position par rapport à l'œil du pilote
-    const float ScreenWidthM = 0.44f;           // largeur (m) → ~55° de champ à 0,42 m
+    const float ScreenWidthM = 0.53f;           // largeur (m) : écran agrandi de 20 %
     const float ScreenDistanceM = 0.42f;        // distance œil → écran (m)
     const float ScreenDownDeg = 37f;            // angle sous l'horizon (laisse la vue avant dégagée)
 
