@@ -103,7 +103,7 @@ public static class VoiceInstaller
         var listener = Object.FindAnyObjectByType<AudioListener>(FindObjectsInactive.Include);
         log.Insert(0, $"Voix de bord installée sur {go.name} ; alarme de collision {(voice.collision ? "reliée" : "absente")} ; session {(voice.session ? "reliée" : "absente")} ; " +
                       $"bip sonar {(voice.sonarBeep ? "ok" : "MANQUANT")} ; écouteur audio {(listener ? listener.name : "AUCUN")}\n");
-        log.AppendLine($"Limites douces : {(ctl.softLimits ? "actives" : "désactivées")} — profondeur mini {ctl.minDepth} m (+{ctl.surfaceSoftZone} m de freinage), bords {ctl.edgeSoftZone} m");
+        log.AppendLine($"Limites douces : {(ctl.softLimits ? "actives" : "désactivées")} — profondeur mini {ctl.surfaceMinDepth} m (+{ctl.surfaceBrakeZone} m de freinage), côtés : libre {ctl.sideFreeMargin} m / arrêt {ctl.sideStopMargin} m, bouts : libre {ctl.endFreeMargin} m / arrêt {ctl.endStopMargin} m ; surface de référence {ctl.surfaceY:F1}");
 
         EditorSceneManager.MarkSceneDirty(go.scene);
         AssetDatabase.SaveAssets();

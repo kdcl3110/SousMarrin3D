@@ -78,22 +78,28 @@ public class SubmarineController : MonoBehaviour
     [Header("Limites douces (surface et bords de la carte)")]
     [Tooltip("Le sous-marin est freiné et ramené en douceur au lieu de crever la surface ou de sortir du canyon.")]
     public bool softLimits = true;
-    [Tooltip("Hauteur de la surface (Y monde). Lue dans FaunaZoneManager au démarrage.")]
+    [Tooltip("Hauteur de la surface VISIBLE (Y monde). Lue dans FaunaZoneManager au démarrage.")]
     public float surfaceY = 58.8f;
-    [Tooltip("Profondeur minimale (m) : on ne remonte pas plus haut.")]
-    public float minDepth = 3f;
-    [Tooltip("Épaisseur de la zone où le sous-marin commence à être freiné vers le haut (m).")]
-    public float surfaceSoftZone = 5f;
+    [Tooltip("Profondeur minimale sous la surface (m) : on ne remonte pas plus haut. Le haut de la coque reste juste sous l'eau.")]
+    public float surfaceMinDepth = 1.6f;
+    [Tooltip("Épaisseur de la zone de freinage sous cette limite (m). Petit = on peut s'approcher tout près de la surface.")]
+    public float surfaceBrakeZone = 2.4f;
     [Tooltip("Zone jouable (X/Z monde). Lue sur la mini-map au démarrage.")]
     public Vector2 playMinXZ = new Vector2(-23.25f, -68f), playMaxXZ = new Vector2(23.25f, 118f);
-    [Tooltip("Distance au bord (m) où le sous-marin commence à être retenu.")]
-    public float edgeSoftZone = 6f;
+    [Tooltip("Côtés (X) : distance au-delà de la zone jouable où l'on va librement (m). 18 m = on passe les parois de pierre (~±36) et on va 5 m au-delà.")]
+    public float sideFreeMargin = 18f;
+    [Tooltip("Côtés (X) : distance où le sous-marin est arrêté (m). Entre les deux : freinage + voix.")]
+    public float sideStopMargin = 24f;
+    [Tooltip("Avant / arrière du canyon (Z) : distance libre au-delà de la zone jouable (m).")]
+    public float endFreeMargin = 10f;
+    [Tooltip("Avant / arrière du canyon (Z) : distance d'arrêt (m). Le décor s'arrête peu après.")]
+    public float endStopMargin = 16f;
     [Tooltip("Force de rappel max (m/s²) — plus forte que la poussée pour qu'on ne puisse pas forcer le passage.")]
     public float limitPush = 11f;
 
     /// <summary>0 = loin de la surface, 1 = à la profondeur minimale (au-delà : &gt; 1).</summary>
     public float SurfaceProximity { get; private set; }
-    /// <summary>0 = loin des bords, 1 = sur le bord de la zone jouable (au-delà : &gt; 1).</summary>
+    /// <summary>0 = zone libre (canyon + marge) ; 1 = à la distance d'arrêt (au-delà : &gt; 1).</summary>
     public float EdgeProximity { get; private set; }
     public bool OutsidePlayArea { get; private set; }
 
@@ -144,6 +150,16 @@ public class SubmarineController : MonoBehaviour
     {
         var fz = FindAnyObjectByType<FaunaZoneManager>();
         if (fz) surfaceY = fz.waterSurfaceY;
+        // La scène a un second plan d'eau INVISIBLE 3 m sous la surface (55,8 m) : un plafond qui empêche
+        // de s'approcher de la surface et de passer au-dessus des parois. Le sous-marin le traverse ;
+        // c'est la limite douce qui le retient juste sous la vraie surface.
+        var mine = GetComponentsInChildren<Collider>(true);
+        foreach (var c in FindObjectsByType<Collider>(FindObjectsSortMode.None))
+        {
+            if (!c.name.ToLowerInvariant().Contains("water") || c.bounds.size.x < 100f) continue;
+            if (c.bounds.max.y < surfaceY - 0.5f)
+                foreach (var m in mine) if (m) Physics.IgnoreCollision(m, c, true);
+        }
         var mm = FindAnyObjectByType<CockpitMinimap>();
         if (mm) { playMinXZ = mm.playMinXZ; playMaxXZ = mm.playMaxXZ; }
         if (!recenterOnStart) yield break;
@@ -220,7 +236,7 @@ public class SubmarineController : MonoBehaviour
 
         // ---- surface : on ne remonte pas au-dessus de minDepth
         float depth = surfaceY - p.y;
-        float ks = Mathf.Clamp((minDepth + surfaceSoftZone - depth) / Mathf.Max(0.1f, surfaceSoftZone), 0f, 2f);
+        float ks = Mathf.Clamp((surfaceMinDepth + surfaceBrakeZone - depth) / Mathf.Max(0.1f, surfaceBrakeZone), 0f, 2f);
         SurfaceProximity = ks;
         if (ks > 0f)
         {
@@ -231,26 +247,27 @@ public class SubmarineController : MonoBehaviour
             if (currentPitch < 0f) currentPitch = Mathf.MoveTowards(currentPitch, 0f, k * 25f * dt);
         }
 
-        // ---- bords de la zone jouable (X et Z)
+        // ---- bords du canyon (X et Z) : libre jusqu'à edgeFreeMargin au-delà du bord, freinage, arrêt à edgeStopMargin
         float ke = 0f;
         Vector3 inward = Vector3.zero;
-        void Axis(float pos, float min, float max, Vector3 axis)
+        void Axis(float pos, float min, float max, Vector3 axis, float free, float stop)
         {
-            float dMin = pos - min, dMax = max - pos;
-            if (dMin < edgeSoftZone) { float k = (edgeSoftZone - dMin) / edgeSoftZone; inward += axis * k; ke = Mathf.Max(ke, k); }
-            if (dMax < edgeSoftZone) { float k = (edgeSoftZone - dMax) / edgeSoftZone; inward -= axis * k; ke = Mathf.Max(ke, k); }
+            float span = Mathf.Max(0.5f, stop - free);
+            float outMin = min - pos, outMax = pos - max;           // > 0 = hors du canyon de ce côté
+            if (outMin > free) { float k = (outMin - free) / span; inward += axis * k; ke = Mathf.Max(ke, k); }
+            if (outMax > free) { float k = (outMax - free) / span; inward -= axis * k; ke = Mathf.Max(ke, k); }
         }
-        Axis(p.x, playMinXZ.x, playMaxXZ.x, Vector3.right);
-        Axis(p.z, playMinXZ.y, playMaxXZ.y, Vector3.forward);
+        Axis(p.x, playMinXZ.x, playMaxXZ.x, Vector3.right, sideFreeMargin, sideStopMargin);
+        Axis(p.z, playMinXZ.y, playMaxXZ.y, Vector3.forward, endFreeMargin, endStopMargin);
         EdgeProximity = ke;
         OutsidePlayArea = p.x < playMinXZ.x || p.x > playMaxXZ.x || p.z < playMinXZ.y || p.z > playMaxXZ.y;
         if (ke > 0f)
         {
             Vector3 n = inward.normalized;
-            float k = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, ke)) + Mathf.Max(0f, ke - 1f) * 2f;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, ke)) + Mathf.Max(0f, ke - 1f) * 3f;
             float outward = -Vector3.Dot(v, n);                               // vitesse vers l'extérieur
             if (outward > 0f) v += n * Mathf.Min(outward, k * 8f * dt);       // on freine la sortie
-            v += n * (k * limitPush * 0.5f * dt);                             // puis on ramène vers le canyon
+            v += n * (k * limitPush * dt);                                    // puis on ramène vers le canyon (plus fort que les gaz)
         }
         rb.linearVelocity = v;
     }

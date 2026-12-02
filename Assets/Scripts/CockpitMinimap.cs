@@ -49,6 +49,7 @@ public class CockpitMinimap : MonoBehaviour
     [Header("Limites jouables (bords du terrain)")]
     public Vector2 playMinXZ = new Vector2(-23.25f, -68f);
     public Vector2 playMaxXZ = new Vector2(23.25f, 118f);
+    SubmarineController subCtl;
     [Tooltip("Distance au bord (m) à partir de laquelle on prévient le pilote.")]
     public float edgeWarnDistance = 5f;
     public float waterSurfaceY = 58.8f;
@@ -227,6 +228,10 @@ public class CockpitMinimap : MonoBehaviour
                                Mathf.Min(p.z - playMinXZ.y, playMaxXZ.y - p.z));
         bool outside = edge < 0f;
         bool near = !outside && edge < edgeWarnDistance;
+        // Avec les limites douces, on peut sortir du canyon et passer les parois : l'alerte ne s'affiche
+        // que là où le sous-marin commence à être retenu (même seuil que la voix de bord).
+        if (!subCtl && submarine) subCtl = submarine.GetComponentInParent<SubmarineController>();
+        if (subCtl && subCtl.softLimits) { outside = subCtl.EdgeProximity > 0f; near = false; }
         bool blinkOn = Mathf.Repeat(Time.unscaledTime, 0.8f) < 0.5f;
 
         if (warningLabel)

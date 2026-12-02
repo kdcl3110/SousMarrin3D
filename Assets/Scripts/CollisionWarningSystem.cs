@@ -40,6 +40,9 @@ public class CollisionWarningSystem : MonoBehaviour
     public float waterSurfaceY = 58.8f;
     [Tooltip("Tout ce qui est touché à moins de cette distance sous la surface (m) est considéré comme la surface.")]
     public float surfaceMargin = 1.5f;
+    [Tooltip("Tout près de la surface (profondeur en m), les sondes dirigées vers le haut ne comptent plus : au-dessus, il n'y a que l'eau.")]
+    public float upwardIgnoreDepth = 4f;
+    readonly System.Collections.Generic.HashSet<Collider> waterColliders = new System.Collections.Generic.HashSet<Collider>();
 
     [Header("Clignotement")]
     [Tooltip("Intervalle de clignotement loin (s) — lent.")]
@@ -74,6 +77,12 @@ public class CollisionWarningSystem : MonoBehaviour
         selfRoot = transform.root;   // tout ce qui appartient au sous-marin descend de là
         var fz = FindAnyObjectByType<FaunaZoneManager>();
         if (fz) waterSurfaceY = fz.waterSurfaceY;
+        // Plans d'eau de la scène (58,8 m visible et 55,8 m invisible) : jamais des obstacles.
+        foreach (var c in FindObjectsByType<Collider>(FindObjectsSortMode.None))
+        {
+            string n = c.name.ToLowerInvariant();
+            if (n.Contains("water") || n.Contains("ocean") || n.Contains("sky")) waterColliders.Add(c);
+        }
         mpb = new MaterialPropertyBlock();
         foreach (var r in warningRenderers) if (r) r.material.EnableKeyword("_EMISSION");
         SetLights(false, 0f);
@@ -93,6 +102,8 @@ public class CollisionWarningSystem : MonoBehaviour
             float align = Vector3.Dot(wdir, fwd) * 0.5f + 0.5f;         // 0..1
             float range = warningDistance * Mathf.Lerp(1f, align, forwardBias);
 
+            // près de la surface, rien au-dessus ne peut être un obstacle : on ignore les sondes vers le haut
+            if (ignoreWaterSurface && wdir.y > 0.3f && waterSurfaceY - transform.position.y < upwardIgnoreDepth) continue;
             float hitDist = CastIgnoringSelf(transform.position, wdir, range);
             if (hitDist >= 0f && hitDist < minDist) minDist = hitDist;
         }
@@ -141,7 +152,7 @@ public class CollisionWarningSystem : MonoBehaviour
             // Collider qui fait partie du sous-marin (coque, cockpit, manche...) -> on ignore.
             if (selfRoot != null && h.collider.transform.IsChildOf(selfRoot)) continue;
             // La surface de l'eau (plan d'eau, ciel) n'est pas un obstacle.
-            if (ignoreWaterSurface && h.point.y > waterSurfaceY - surfaceMargin) continue;
+            if (ignoreWaterSurface && (waterColliders.Contains(h.collider) || h.point.y > waterSurfaceY - surfaceMargin)) continue;
             if (best < 0f || h.distance < best) best = h.distance;
         }
         return best;

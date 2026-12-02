@@ -7,7 +7,7 @@ using UnityEngine;
 ///
 /// • Alertes (pendant l'exploration seulement) :
 ///     surface trop proche → bip sonar doux + « Replongez pour observer les créatures »
-///     bord de la carte    → bip sonar doux + « Limite de la zone d'exploration. Faites demi-tour. » (une seule phrase)
+///     trop loin du canyon → bip sonar doux + « Vous vous éloignez trop du canyon. Faites demi-tour. » (une seule phrase)
 ///     obstacle tout près  → « Attention, obstacle proche »
 /// • Déroulé de la session (appelé par ExpoSession) : carte, départ, nouvelle zone, dernière minute, fin.
 ///
@@ -106,20 +106,23 @@ public class ShipVoice : MonoBehaviour
 
         float sp = submarine.SurfaceProximity, ep = submarine.EdgeProximity;
 
-        // ---- bip sonar doux : de plus en plus rapide en approchant de la surface ou du bord
-        float near = Mathf.Max(sp, ep);
-        if (near > 0.2f && beepSource && sonarBeep && Time.time >= nextBeep && !speaking)
+        // ---- bip sonar doux : de plus en plus rapide en approchant de la surface ou de l'arrêt hors du canyon
+        float near = Mathf.Max(sp > 0.25f ? sp : 0f, ep > 0f ? 0.2f + 0.8f * ep : 0f);
+        if (near > 0.15f && beepSource && sonarBeep && Time.time >= nextBeep && !speaking)
         {
             beepSource.PlayOneShot(sonarBeep, beepVolume);
-            nextBeep = Time.time + Mathf.Lerp(1.8f, 0.7f, Mathf.Clamp01((near - 0.2f) / 0.8f));
+            nextBeep = Time.time + Mathf.Lerp(1.8f, 0.7f, Mathf.Clamp01((near - 0.15f) / 0.85f));
         }
 
         // ---- phrases
-        // bords de la carte / du canyon : UNE seule phrase, avec un seul délai de répétition
-        if (submarine.OutsidePlayArea || ep > 0.45f) Say("bord_1");
-        if (sp > 0.45f) { if (Say(surfaceAlt == 0 ? "surface_1" : "surface_2")) surfaceAlt ^= 1; }
+        // trop loin du canyon (au-delà de la marge libre) : UNE seule phrase, un seul délai de répétition
+        if (ep > 0f) Say("bord_1");
+        // surface : seulement quand on est vraiment tout près (moins de ~3 m sous l'eau), au milieu du freinage
+        bool nearSurface = sp > 0.5f;
+        if (nearSurface) { if (Say(surfaceAlt == 0 ? "surface_1" : "surface_2")) surfaceAlt ^= 1; }
 
-        if (collision && collision.WarningLevel > 0.85f) obstacleTime += Time.deltaTime; else obstacleTime = 0f;
+        // obstacle : jamais près de la surface (c'est la voix « surface » qui parle là)
+        if (!nearSurface && collision && collision.WarningLevel > 0.85f) obstacleTime += Time.deltaTime; else obstacleTime = 0f;
         if (obstacleTime > 0.6f) Say("obstacle");
     }
 }

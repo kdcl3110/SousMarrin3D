@@ -31,8 +31,11 @@ public static class SurfaceDiagnostics
         var mm = Object.FindAnyObjectByType<CockpitMinimap>(FindObjectsInactive.Include);
         var ctl = Object.FindAnyObjectByType<SubmarineController>(FindObjectsInactive.Include);
         float surf = fz ? fz.waterSurfaceY : 58.8f;
+        var water = new HashSet<Collider>(Object.FindObjectsByType<Collider>(FindObjectsSortMode.None).Where(c => { var n = c.name.ToLowerInvariant(); return n.Contains("water") || n.Contains("ocean") || n.Contains("sky"); }));
+        float surfRef = surf;
+        foreach (var c in water) if (c.name.ToLowerInvariant().Contains("water") && c.bounds.size.x > 100f) surfRef = Mathf.Min(surfRef, c.bounds.max.y);
         sb.AppendLine($"Surface : FaunaZoneManager {(fz ? fz.waterSurfaceY.ToString("F2") : "—")} | Alarme {(cw ? cw.waterSurfaceY.ToString("F2") : "—")} (marge {(cw ? cw.surfaceMargin : 0f)} m, ignorer {(cw ? cw.ignoreWaterSurface : false)}) | Carte {(mm ? mm.waterSurfaceY.ToString("F2") : "—")} | Sous-marin {(ctl ? ctl.surfaceY.ToString("F2") : "—")}");
-        if (ctl) sb.AppendLine($"Sous-marin : position {ctl.transform.position} → profondeur {surf - ctl.transform.position.y:F1} m ; limites douces min {ctl.minDepth} m + {ctl.surfaceSoftZone} m");
+        if (ctl) sb.AppendLine($"Sous-marin : position {ctl.transform.position} → profondeur {surf - ctl.transform.position.y:F1} m ; limites douces min {ctl.surfaceMinDepth} m + {ctl.surfaceBrakeZone} m");
         if (cw) sb.AppendLine($"Alarme : alerte {cw.warningDistance} m, critique {cw.criticalDistance} m, masque {cw.obstacleMask.value}, forwardBias {cw.forwardBias}");
 
         // ---- objets d'eau / de surface
@@ -56,7 +59,8 @@ public static class SurfaceDiagnostics
             sb.AppendLine($"  {Path(c.transform)}  {c.GetType().Name}  y {c.bounds.min.y:F1}..{c.bounds.max.y:F1}  taille {c.bounds.size.x:F0}×{c.bounds.size.z:F0}  calque {LayerMask.LayerToName(c.gameObject.layer)}");
 
         // ---- simulation des sondes de l'alarme près de la surface
-        sb.AppendLine("\n== Simulation des sondes de l'alarme (orientation : nez vers +Z, à plat) ==");
+        sb.AppendLine($"\n== Simulation des sondes de l'alarme, NOUVELLE logique (surface de référence {surfRef:F1} ; plans d'eau ignorés ; sondes vers le haut ignorées à moins de {(cw ? cw.upwardIgnoreDepth : 10f)} m) ==");
+        surf = surfRef;
         Physics.SyncTransforms();
         float range = cw ? cw.warningDistance : 8f;
         int mask = cw ? cw.obstacleMask.value : ~0;
@@ -71,16 +75,19 @@ public static class SurfaceDiagnostics
                 {
                     Vector3 o = new Vector3(x, surf - depth, z);
                     // on ne sonde que de l'eau libre (pas dans le terrain)
-                    if (Physics.Raycast(o + Vector3.up * 30f, Vector3.down, out var top, 30f - 0.5f, mask, QueryTriggerInteraction.Ignore) && top.point.y > o.y) continue;
+                    bool solid = Physics.RaycastAll(o + Vector3.up * 30f, Vector3.down, 30f - 0.5f, mask, QueryTriggerInteraction.Ignore)
+                                        .Any(h => !water.Contains(h.collider) && (!subRoot || !h.collider.transform.IsChildOf(subRoot)) && h.point.y > o.y);
+                    if (solid) continue;
                     probes++;
                     bool any = false, anyIgnoringUp = false;
                     foreach (var d in dirs)
                     {
+                        if (d.normalized.y > 0.3f && depth < (cw ? cw.upwardIgnoreDepth : 10f)) continue;
                         var hits = Physics.RaycastAll(o, d.normalized, range, mask, QueryTriggerInteraction.Ignore);
                         foreach (var h in hits.OrderBy(h => h.distance))
                         {
                             if (subRoot && h.collider.transform.IsChildOf(subRoot)) continue;
-                            bool filtered = cw && cw.ignoreWaterSurface && h.point.y > cw.waterSurfaceY - cw.surfaceMargin;
+                            bool filtered = water.Contains(h.collider) || h.point.y > surfRef - (cw ? cw.surfaceMargin : 1.5f);
                             if (filtered) continue;
                             any = true;
                             if (d.y <= 0.01f) anyIgnoringUp = true;

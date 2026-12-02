@@ -49,10 +49,20 @@ Alarme : alerte 5 m, critique 3 m, masque -1, forwardBias 0,5
   Rocks/Rock_C_MidSand/SM_Rock_C_MidSand_3_Z2  MeshCollider  y 7,2..48,9  taille 35×36  calque Default
   Plants/Coral_A/SM_Coral_A_58_Z2  SphereCollider  y 47,9..48,6  taille 1×1  calque Default
 
-== Simulation des sondes de l'alarme (orientation : nez vers +Z, à plat) ==
-  à 3 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
-  à 5 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
-  à 7 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
-  à 9 m : 0 points en eau libre, alarme sur 0 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
-  Directions des sondes qui déclenchent : 
+== Simulation des sondes de l'alarme, NOUVELLE logique (surface de référence 55,8 ; plans d'eau ignorés ; sondes vers le haut ignorées à moins de 10 m) ==
+  à 3 m : 161 points en eau libre, alarme sur 1 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  à 5 m : 161 points en eau libre, alarme sur 2 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  à 7 m : 161 points en eau libre, alarme sur 3 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  à 9 m : 160 points en eau libre, alarme sur 5 ; dont 0 UNIQUEMENT à cause des sondes vers le haut
+  Directions des sondes qui déclenchent : vers le bas 14, horizontale 9
   Objets touchés (les plus fréquents) :
+       7 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_5 (MeshCollider, impact y 47)
+       4 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_5 (MeshCollider, impact y 46)
+       3 × Plants/Coral_A/SM_Coral_A_58_Z2 (SphereCollider, impact y 48)
+       2 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_5 (MeshCollider, impact y 49)
+       2 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_5 (MeshCollider, impact y 45)
+       1 × Plants/Coral_A/SM_Coral_A_58_Z2 (SphereCollider, impact y 49)
+       1 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_5 (MeshCollider, impact y 43)
+       1 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_4 (MeshCollider, impact y 47)
+       1 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_4 (MeshCollider, impact y 43)
+       1 × Rocks/Rock_C_Sandy/SM_Rock_C_Sandy_4 (MeshCollider, impact y 44)
