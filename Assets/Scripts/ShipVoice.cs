@@ -7,7 +7,7 @@ using UnityEngine;
 ///
 /// • Alertes (pendant l'exploration seulement) :
 ///     surface trop proche → bip sonar doux + « Replongez pour observer les créatures »
-///     trop loin du canyon → bip sonar doux + « Vous vous éloignez trop du canyon. Faites demi-tour. » (une seule phrase)
+///     trop loin du canyon → bip sonar doux + « Vous sortez du canyon. Faites demi-tour. Regardez la carte… » (une seule phrase)
 ///     obstacle tout près  → « Attention, obstacle proche »
 /// • Déroulé de la session (appelé par ExpoSession) : carte, départ, nouvelle zone, dernière minute, fin.
 ///
@@ -23,7 +23,7 @@ public class ShipVoice : MonoBehaviour
     {
         public string key;
         public AudioClip clip;
-        [Tooltip("Délai minimal avant de répéter cette phrase (s).")]
+        [Tooltip("Délai minimal avant de répéter cette phrase, compté après la fin de la phrase (s).")]
         public float cooldown = 20f;
         [Tooltip("Plus haut = plus important (peut couper une phrase moins importante).")]
         public int priority = 1;
@@ -81,7 +81,7 @@ public class ShipVoice : MonoBehaviour
         voiceSource.volume = voiceVolume;
         voiceSource.Play();
         current = line;
-        lastSaid[key] = now;
+        lastSaid[key] = now + line.clip.length;   // le délai de répétition compte à partir de la FIN de la phrase
         busyUntil = now + line.clip.length + gapBetween;
         return true;
     }
