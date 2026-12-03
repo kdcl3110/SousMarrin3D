@@ -44,8 +44,10 @@ public class SubmarineController : MonoBehaviour
     public bool yawCenteredAtZero = true;
     [Tooltip("Contrôle de la manette des gaz. Sur l'Extreme 3D Pro : 'slider'.")]
     public string throttleControlName = "slider";
-    [Tooltip("Bouton qui déclenche le recentrage. 'trigger' = gâchette. Change-le via l'Input Debugger si besoin.")]
-    public string recenterButtonName = "trigger";
+    [Tooltip("Bouton qui déclenche le recentrage de la vue. Extreme 3D Pro : 'button4' = bouton bleu du dessus de la tête, arrière droit.")]
+    public string recenterButtonName = "button4";
+    [Tooltip("Décoché : le bouton du joystick ne recentre plus la vue (la touche C du clavier marche toujours).")]
+    public bool joystickRecenterEnabled = true;
     [Tooltip("Zone morte appliquée aux axes (évite la dérive quand le manche est au centre).")]
     [Range(0f, 0.3f)] public float deadzone = 0.08f;
 
@@ -326,7 +328,7 @@ public class SubmarineController : MonoBehaviour
 
             if (recenterControl == null)
                 recenterControl = js.TryGetChildControl<ButtonControl>(recenterButtonName);
-            if (recenterControl != null && recenterControl.wasPressedThisFrame)
+            if (joystickRecenterEnabled && recenterControl != null && recenterControl.wasPressedThisFrame)
             {
                 recenterRequested = true;
                 RecenterPressedThisFrame = true;
@@ -360,6 +362,10 @@ public class SubmarineController : MonoBehaviour
 
     /// <summary>Replace les yeux du joueur sur le siège (position seulement). Utilisé au début de chaque session d'expo.</summary>
     public void RecenterView() => Recenter(false);
+
+    /// <summary>Recentrage complet demandé par l'opérateur (touche C) : yeux sur le siège + regard vers l'avant.
+    /// Marche à tout moment, même en pause ; compte aussi comme l'étape « recentrer » du tutoriel.</summary>
+    public void RecenterFromOperator() { Recenter(true); RecenterPressedThisFrame = true; }
 
     /// <summary>Remet le sous-marin à une pose donnée, immobile (début de session d'expo).</summary>
     public void ResetPose(Vector3 position, Quaternion rotation)

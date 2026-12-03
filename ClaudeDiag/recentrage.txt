@@ -1,0 +1,5 @@
+Recentrage : 'button2' → 'button4' (bouton 4, dessus de la tête, arrière droit)
+Pause : 'button3'
+Manche du cockpit : bouton 4 trouvé, lueur bleue
+Tutoriel : bouton 4 du joystick de démonstration trouvé (4 boutons sur la tête)
+Rendus : ClaudeDiag/recentrage_manche.png (orange = pause, bleu = recentrage), recentrage_tutoriel.png

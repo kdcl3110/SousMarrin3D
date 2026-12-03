@@ -36,8 +36,10 @@ public class ComfortStop : MonoBehaviour
     public enum FadeMethod { PostProcess, Overlay }
 
     [Header("Bouton du joystick")]
-    [Tooltip("Nom du bouton tel qu'affiché dans Window > Analysis > Input Debugger. Sur l'Extreme 3D Pro, le bouton du pouce est en général 'button2'.")]
-    public string stopButtonName = "button2";
+    [Tooltip("Nom du bouton tel qu'affiché dans Window > Analysis > Input Debugger. Extreme 3D Pro : 'button3' = bouton orange du dessus de la tête, arrière gauche, près du pouce.")]
+    public string stopButtonName = "button3";
+    [Tooltip("Décoché : le bouton du joystick ne met plus en pause (la touche opérateur F1 marche toujours).")]
+    public bool joystickStopEnabled = true;
     [Tooltip("Durée d'appui pour déclencher l'arrêt (évite les appuis accidentels en pilotant).")]
     public float holdToStop = 0.5f;
     [Tooltip("Durée d'appui pour reprendre (plus long, pour ne pas reprendre par erreur).")]
@@ -90,7 +92,14 @@ public class ComfortStop : MonoBehaviour
     public string stopMessage =
         "<size=52><b>Expérience en pause</b></size>\n\n" +
         "Respirez calmement.\nVous pouvez retirer le casque.\n\n" +
-        "<size=28>Pour reprendre : maintenez le bouton du pouce 2 secondes.</size>";
+        "<size=28>Pour reprendre : maintenez le bouton orange 2 secondes.</size>";
+
+    [Tooltip("Message de pause quand le bouton du joystick est désactivé (seul l'opérateur peut reprendre).")]
+    [TextArea(3, 8)]
+    public string operatorOnlyMessage =
+        "<size=52><b>Expérience en pause</b></size>\n\n" +
+        "Respirez calmement.\nVous pouvez retirer le casque.\n\n" +
+        "<size=28>La plongée reprendra dans un instant.</size>";
 
     enum State { Playing, Stopping, Stopped, Resuming }
     State state = State.Playing;
@@ -276,7 +285,10 @@ public class ComfortStop : MonoBehaviour
         // 3. Dans le noir (invisible) : on fige, on remet à plat, on passe à l'espace calme.
         FreezeAndLevel();
         EnterComfortView();
-        if (panelRT && !panelRT.IsCreated()) yield return BakePanel(); // texture perdue (rare) → on la refait
+        // message adapté : « maintenez le bouton orange » seulement si le bouton du joystick est actif
+        string want = joystickStopEnabled ? stopMessage : operatorOnlyMessage;
+        if (bakeText && bakeText.text != want) { bakeText.text = want; yield return BakePanel(); }
+        else if (panelRT && !panelRT.IsCreated()) yield return BakePanel(); // texture perdue (rare) → on la refait
         yield return null; // une frame pour que le changement de vue soit appliqué avant de rallumer
 
         // 4. L'espace calme apparaît (la plateforme finit de se poser en arrière-plan).
@@ -421,6 +433,7 @@ public class ComfortStop : MonoBehaviour
 
     bool StopButtonPressed()
     {
+        if (!joystickStopEnabled) return false;
         var js = Joystick.current;
         if (js == null) return false;
         var button = js.TryGetChildControl<ButtonControl>(stopButtonName);
@@ -590,6 +603,7 @@ public class ComfortStop : MonoBehaviour
         txt.verticalOverflow = VerticalWrapMode.Overflow;
         txt.raycastTarget = false;
         txt.text = stopMessage;
+        bakeText = txt;
         bakeCanvas.SetActive(false);
 
         // 4. Quad 3D visible dans le casque, avec le shader URP Unlit (compatible deux yeux).
@@ -627,6 +641,8 @@ public class ComfortStop : MonoBehaviour
 
         panel.SetActive(false);
     }
+
+    Text bakeText;
 
     IEnumerator BakePanel()
     {

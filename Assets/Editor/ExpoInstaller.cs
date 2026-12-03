@@ -159,7 +159,7 @@ public static class ExpoInstaller
             foreach (var r in stick.thumbRenderers.Concat(stick.triggerRenderers))
             { var mpb = new MaterialPropertyBlock(); mpb.SetColor("_EmissionColor", new Color(1f, 0.55f, 0.1f) * 1.6f); r.SetPropertyBlock(mpb); }
             string i0 = instr.text, h0 = hint.text, s0 = stepT.text;
-            instr.text = "Appuyez sur le bouton gris\nsous votre pouce"; hint.text = "Sur le côté de la poignée.\nIl recentre votre vue."; stepT.text = "ÉTAPE 4 / 5";
+            instr.text = "Appuyez sur le bouton\nbleu en haut du manche"; hint.text = "Il recentre votre vue."; stepT.text = "ÉTAPE 4 / 5";
             Canvas.ForceUpdateCanvases();
             RenderSettings.fog = false;
             var t2 = CockpitMapInstaller.RenderTexture2D(W, H, camGo.transform.position, camGo.transform.rotation, true, cam.orthographicSize, 60f, false, 20f);

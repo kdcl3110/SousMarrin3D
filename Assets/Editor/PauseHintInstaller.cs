@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Tools > Sous-Marin > Pause et décompte (installer)
 ///  1) Indication de pause DANS la carte (bas à droite) : nette (rendue dans la texture de la carte),
-///     toujours au même endroit, jamais dans une paroi. Jauge pendant l'appui sur la gâchette.
+///     toujours au même endroit, jamais dans une paroi. Jauge pendant l'appui sur le bouton orange (bouton 3).
 ///     (supprime l'ancienne plaque flottante sur le support du joystick)
 ///  2) Décompte de fin 5 → 0 en grand devant le pilote, avec bips.
 /// Rendus de contrôle : ClaudeDiag/pause_carte.png, decompte_vue.png
@@ -63,7 +63,7 @@ public static class PauseHintInstaller
         float bh = h * 0.55f, by = (h - bh) * 0.5f + 3f;
         var b1 = Img("Pause_1", trt, 18f, by, 11f, bh, Amber);
         var b2 = Img("Pause_2", trt, 36f, by, 11f, bh, Amber);
-        var txt = Txt("Texte", trt, 62f, 6f, w - 70f, h - 6f, "PAUSE : maintenir la gâchette", 32, Amber, FontStyle.Bold, TextAnchor.MiddleLeft);
+        var txt = Txt("Texte", trt, 62f, 6f, w - 70f, h - 6f, PauseButtonTool.TagText, 32, Amber, FontStyle.Bold, TextAnchor.MiddleLeft);
         Img("Jauge_Fond", trt, 6f, 6f, w - 12f, 6f, new Color(Amber.r, Amber.g, Amber.b, 0.25f));
         var fill = Img("Jauge", trt, 6f, 6f, 0f, 6f, Amber);
         // l'alerte « HORS ZONE » passe toujours par-dessus

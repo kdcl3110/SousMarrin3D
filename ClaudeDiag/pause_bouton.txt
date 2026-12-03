@@ -1,0 +1,7 @@
+Pause : 'button3' → 'button3' (bouton 3, dessus de la tête, arrière gauche)
+Recentrage de la vue : 'button2'
+Bandeau de la carte : « PAUSE : bouton orange » (1 texte(s))
+Pouce : longueur 9,5 cm, base du pouce à 10,4 cm du dessus du bouton 3
+Main : remonte de 2,1 cm le long du manche pendant l'appui
+Pouce : repos à 4,2 cm du dessus du bouton 3 ; levé : écart 1 mm ; appui : écart 0 mm (course du bouton 3 mm)
+Rendus : ClaudeDiag/pouce_1_repos, 2_leve, 3_appui (A = vue du pilote, B = profil gauche)

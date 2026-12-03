@@ -1,978 +1,258 @@
-=== Session 02/12/2026 12:18:08
+=== Session 03/12/2026 10:49:48
 Sortie : 48000 Hz, Stereo, buffer 1024, voix réelles 32, driver Stereo
 [t=0s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 43, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     41 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     65 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     65 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
 [t=3s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 41, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     39 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     65 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     65 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
 [t=6s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
 [t=9s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=12s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 43, -60)
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=12s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     65 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
 [t=15s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 43, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     41 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
 [t=18s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
 [t=21s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=24s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
    SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=27s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+[t=24s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -59)
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=30s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -60)
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     64 m  alarm (Unloaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     66 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     65 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_carte (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=33s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -55)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     39 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     61 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     60 m  S_UnderwaterAmbience_B (Loaded)
    Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=36s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (5, 42, -50)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+[t=27s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 42, -53)
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     39 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     55 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     54 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     57 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=39s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (1, 43, -45)
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     58 m  alarm (Unloaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=30s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (7, 42, -46)
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     51 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     50 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=42s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-4, 43, -43)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     41 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     48 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     48 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=45s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 43, -40)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     43 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     46 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     46 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=48s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-16, 44, -38)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     45 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     46 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     46 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=51s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-22, 44, -35)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     49 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     46 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     47 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=54s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-28, 45, -33)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     53 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     47 m  alarm (Unloaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     48 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=57s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-33, 46, -32)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     57 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     50 m  alarm (Unloaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     51 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     52 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
    Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=60s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-40, 47, -32)
+[t=33s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (8, 40, -40)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     39 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     45 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     46 m  alarm (Unloaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     62 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,46 2D/3D 0,0 muet False dist     54 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     56 m  S_UnderwaterAmbience_B (Loaded)
    Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,46 (se déclenche à moins de 5 m d'un obstacle)
-[t=63s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-45, 48, -33)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     66 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,25 2D/3D 0,0 muet False dist     59 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     61 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_bord_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,99 (se déclenche à moins de 5 m d'un obstacle)
-[t=66s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-46, 50, -35)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     67 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     61 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     63 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_bord_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=69s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-46, 52, -29)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     70 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     58 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     60 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_bord_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=72s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-45, 52, -23)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     72 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     54 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     56 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_bord_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=75s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-43, 53, -16)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     75 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,77 2D/3D 0,0 muet False dist     49 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     51 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_bord_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,77 (se déclenche à moins de 5 m d'un obstacle)
-[t=78s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-40, 54, -10)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     76 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,24 2D/3D 0,0 muet False dist     44 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     47 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,97 (se déclenche à moins de 5 m d'un obstacle)
-[t=81s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-34, 54, -6)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     76 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     38 m  alarm (Loaded)
+[t=36s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (10, 36, -35)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     38 m  S_UnderwaterAmbience_A (Loaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     42 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=84s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-28, 53, -4)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     75 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     32 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     34 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=87s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-23, 52, -1)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     74 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     26 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     28 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=90s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-19, 49, 3)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     74 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     21 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     23 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=93s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-17, 46, 8)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     75 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     18 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     21 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=96s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-14, 44, 12)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     77 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     15 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     18 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=99s] AudioListener actifs : 1/1  volume global 0,25  pause False  position (-13, 43, 13)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     77 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     15 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     18 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=102s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-11, 43, 15)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     78 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     14 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     17 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=105s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-7, 43, 19)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     81 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     16 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     18 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=108s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-5, 45, 24)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     87 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,67 2D/3D 0,0 muet False dist     20 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     21 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,67 (se déclenche à moins de 5 m d'un obstacle)
-[t=111s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-2, 48, 29)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     92 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     25 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     26 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      1 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=114s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (0, 50, 34)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     98 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     31 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     32 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      1 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=117s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (2, 53, 40)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    104 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     37 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     38 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=120s] AudioListener actifs : 1/1  volume global 0,25  pause False  position (3, 53, 42)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    106 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     39 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=123s] AudioListener actifs : 1/1  volume global 0,25  pause False  position (3, 53, 42)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    106 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     39 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=126s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (5, 54, 46)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    110 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     43 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     44 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=129s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (7, 55, 52)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    116 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     50 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     50 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=132s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (9, 56, 58)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    122 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     56 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     56 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=135s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (10, 56, 64)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    128 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     62 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     62 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=138s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (12, 54, 70)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    133 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     68 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     68 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=141s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (14, 52, 76)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    137 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     73 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=144s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (16, 49, 81)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    141 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     78 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     78 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=147s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (15, 45, 86)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    145 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     82 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     83 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=150s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (13, 42, 91)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    149 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     87 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     88 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=153s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (14, 39, 97)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    154 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     93 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     93 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=156s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (13, 37, 102)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    158 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     98 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     99 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=159s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (10, 34, 107)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    162 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist    102 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist    103 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=162s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (5, 33, 110)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    164 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist    105 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist    106 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=165s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-1, 32, 110)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    164 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist    105 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist    106 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=168s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-5, 30, 107)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    161 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist    102 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist    103 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=171s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-8, 27, 103)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    156 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     99 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist    100 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=174s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-9, 24, 97)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    151 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     94 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     95 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=177s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-9, 22, 92)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    145 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     89 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     90 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=180s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-8, 22, 86)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    139 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,96 2D/3D 0,0 muet False dist     83 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     84 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,96 (se déclenche à moins de 5 m d'un obstacle)
-[t=183s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-6, 24, 80)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    134 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     77 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     78 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_toutes (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=186s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-5, 25, 74)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    127 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,25 2D/3D 0,0 muet False dist     70 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     71 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=189s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-4, 25, 68)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    122 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     65 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     66 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=192s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-3, 28, 62)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    117 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     59 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     59 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=195s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-3, 32, 57)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    113 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     53 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     54 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=198s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-2, 35, 52)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    109 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     47 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     48 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      1 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=201s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (1, 38, 47)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    105 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     42 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     43 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=204s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (1, 41, 41)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    100 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     36 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     37 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=207s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-1, 45, 36)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     97 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     32 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     33 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=210s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-5, 49, 33)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     97 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     30 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     31 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=213s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 53, 31)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     97 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     30 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     32 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=216s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-14, 57, 29)
-   Bip_Sonar                  actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     98 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     32 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     34 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=219s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-20, 56, 26)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     96 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     32 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     35 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=222s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-24, 55, 22)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     93 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     32 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     35 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=225s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-26, 55, 16)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     89 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     31 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     34 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=228s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-24, 52, 11)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     83 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     27 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     30 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=231s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-21, 48, 8)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     78 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     22 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     25 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=234s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-17, 44, 6)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     17 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     20 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=237s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-12, 41, 4)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     69 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     14 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=240s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-7, 40, 1)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist      8 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     10 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=243s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-2, 38, -3)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     60 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist      9 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist      9 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=246s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (3, 37, -6)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     57 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     13 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     11 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=249s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (7, 36, -12)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     52 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     19 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     17 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=252s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (9, 34, -18)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     46 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     26 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     24 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=255s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (7, 30, -23)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     31 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     30 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_surface_1 (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=258s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 26, -28)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     33 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,62 2D/3D 0,0 muet False dist     37 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     35 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=261s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (5, 22, -33)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     27 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     43 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     41 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=264s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (4, 18, -38)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     21 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     48 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     47 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=267s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (2, 16, -43)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     54 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     53 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=270s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (3, 15, -49)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     12 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     59 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     58 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=273s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (6, 17, -53)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     14 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     63 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     62 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=276s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (10, 19, -56)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     19 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     65 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=279s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (15, 21, -55)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     24 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     65 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     64 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=282s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (20, 24, -52)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     28 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     63 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     62 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=285s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (22, 25, -47)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     31 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,16 2D/3D 0,0 muet False dist     60 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     58 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=288s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (24, 26, -41)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     34 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     55 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     53 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_minute (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=291s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (25, 25, -35)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+[t=39s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (11, 32, -31)
    S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     37 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,25 2D/3D 0,0 muet False dist     50 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     48 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     37 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=294s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (26, 25, -29)
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     38 m  alarm (Unloaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     41 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,73 2D/3D 0,0 muet False dist     46 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     43 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,73 (se déclenche à moins de 5 m d'un obstacle)
-[t=297s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (26, 24, -23)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     43 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,86 2D/3D 0,0 muet False dist     42 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     40 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,86 (se déclenche à moins de 5 m d'un obstacle)
-[t=300s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (24, 23, -18)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     46 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     38 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     35 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=303s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (20, 24, -13)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     49 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,69 2D/3D 0,0 muet False dist     32 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     29 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,69 (se déclenche à moins de 5 m d'un obstacle)
-[t=306s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (16, 26, -8)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     52 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     26 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     24 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
    Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=309s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (13, 29, -4)
+[t=42s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (9, 30, -25)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     38 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     32 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     34 m  alarm (Unloaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     56 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,77 2D/3D 0,0 muet False dist     20 m  alarm (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=45s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (7, 28, -20)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     41 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     28 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist     29 m  alarm (Unloaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=48s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (4, 28, -15)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     44 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     23 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue True  virtuel False vol 0,28 2D/3D 0,0 muet False dist     24 m  alarm (Loaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_depart (Loaded)
+   Alarme : niveau 0,28 (se déclenche à moins de 5 m d'un obstacle)
+[t=51s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (0, 29, -10)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     50 m  S_UnderwaterAmbience_A (Loaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     18 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,77 (se déclenche à moins de 5 m d'un obstacle)
-[t=312s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (9, 31, 0)
+   SoundAlarm                 actif True  joue True  virtuel False vol 0,25 2D/3D 0,0 muet False dist     19 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     59 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     14 m  alarm (Loaded)
+   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=54s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-2, 34, -5)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     56 m  S_UnderwaterAmbience_A (Loaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     12 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=315s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (3, 34, 3)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     62 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,78 2D/3D 0,0 muet False dist      9 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist      7 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 0,78 (se déclenche à moins de 5 m d'un obstacle)
-[t=318s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,25 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue True  virtuel False vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=321s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
+   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 0,52 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      1 m  voix_obstacle (Loaded)
+   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=57s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-4, 38, 0)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     62 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist      8 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist      7 m  alarm (Loaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=60s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-5, 42, 5)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     69 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist      7 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist      5 m  alarm (Loaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=63s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-4, 44, 12)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     75 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     10 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist      8 m  alarm (Loaded)
+   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=66s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-4, 44, 18)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     81 m  S_UnderwaterAmbience_A (Loaded)
    S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      1 m  voix_fin (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=324s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     13 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=69s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-3, 44, 24)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     86 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     21 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=327s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 11)
+   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     20 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
    Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=330s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
+[t=72s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-1, 45, 30)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     92 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     27 m  S_UnderwaterAmbience_B (Loaded)
+   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     26 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=75s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-1, 44, 36)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     97 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     32 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=333s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     31 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=78s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-3, 44, 42)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    102 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     38 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=336s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     37 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=81s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-5, 43, 48)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    108 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     44 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=339s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 37, 12)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     43 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=84s] AudioListener actifs : 1/1  volume global 0,27  pause False  position (-7, 43, 52)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    112 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     49 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=342s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 38, 12)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     48 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=87s] AudioListener actifs : 1/1  volume global 0,25  pause False  position (-7, 43, 53)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    112 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     49 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=345s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 38, 11)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     48 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=90s] AudioListener actifs : 1/1  volume global 0,25  pause False  position (-7, 43, 53)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    112 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     49 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=348s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 38, 12)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     48 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     14 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)
+[t=93s] AudioListener actifs : 1/1  volume global 0,25  pause False  position (-7, 43, 53)
+   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist    112 m  S_UnderwaterAmbience_A (Loaded)
+   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     49 m  S_UnderwaterAmbience_B (Loaded)
    Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=351s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 38, 11)
+   SoundAlarm                 actif True  joue False virtuel True  vol 0,63 2D/3D 0,0 muet False dist     48 m  alarm (Loaded)
    Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=354s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-10, 38, 12)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     73 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     14 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=357s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-11, 37, 11)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     72 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=360s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-11, 37, 11)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     72 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
-[t=363s] AudioListener actifs : 1/1  volume global 1,00  pause False  position (-11, 37, 11)
-   Bip_Sonar                  actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      2 m  aucun clip
-   S_UnderwaterAmbience_A     actif True  joue True  virtuel False vol 0,30 2D/3D 0,0 muet False dist     72 m  S_UnderwaterAmbience_A (Loaded)
-   SoundAlarm                 actif True  joue True  virtuel False vol 1,00 2D/3D 0,0 muet False dist     12 m  alarm (Loaded)
-   S_UnderwaterAmbience_B     actif True  joue True  virtuel False vol 0,80 2D/3D 0,0 muet False dist     15 m  S_UnderwaterAmbience_B (Loaded)
-   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_fin (Loaded)
-   Decompte_Fin               actif True  joue False virtuel True  vol 1,00 2D/3D 0,0 muet False dist      1 m  aucun clip
-   Alarme : niveau 1,00 (se déclenche à moins de 5 m d'un obstacle)
+   Voix                       actif True  joue False virtuel True  vol 0,50 2D/3D 0,0 muet False dist      2 m  voix_obstacle (Loaded)
+   Alarme : niveau 0,00 (se déclenche à moins de 5 m d'un obstacle)

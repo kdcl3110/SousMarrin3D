@@ -401,9 +401,12 @@ public static class JoystickRigTool
         jh.indexJoints = idx; jh.indexRelaxed = idxRelax; jh.indexPressed = idxPress;
         jh.thumbJoints = th; jh.thumbRelaxed = thRelax; jh.thumbPressed = thPress;
         var stop = Object.FindAnyObjectByType<ComfortStop>(FindObjectsInactive.Include);
-        if (stop) jh.indexButton = stop.stopButtonName;           // gâchette (pause)
-        jh.thumbButton = ctl.recenterButtonName;                  // bouton du pouce (recalibrage)
+        jh.indexButton = "trigger";                               // gâchette (index)
+        jh.thumbButton = "button2";                               // bouton gris du flanc gauche (sous le pouce)
         if (jh.indexButton == jh.thumbButton) jh.thumbButton = "button2";
+        jh.pauseButton = stop ? stop.stopButtonName : PauseButtonTool.PauseButton;
+        var mirrorJ = ctl.GetComponentsInChildren<JoystickMirror>(true).FirstOrDefault();
+        if (mirrorJ) PauseButtonTool.ThumbOnPause(jh, mirrorJ, log);   // pouce qui va appuyer sur le bouton de pause
 
         pivot.localRotation = pivotRot;
         EditorSceneManager.MarkSceneDirty(ctl.gameObject.scene);

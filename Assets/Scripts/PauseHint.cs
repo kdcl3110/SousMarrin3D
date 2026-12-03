@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Petite plaque « PAUSE — maintenir la gâchette » sur le support du joystick, comme un autocollant de cockpit.
-/// Visible seulement quand la pause est possible ; une jauge se remplit pendant l'appui sur la gâchette.
-/// Construite par Tools > Sous-Marin > Manche · Plaque de pause (installer).
+/// Bandeau « PAUSE : bouton orange » en bas à droite de la carte.
+/// Visible seulement quand la pause est possible ; une jauge se remplit pendant l'appui sur le bouton orange (bouton 3).
+/// Construit par Tools > Sous-Marin > Pause et décompte (installer).
 /// </summary>
 public class PauseHint : MonoBehaviour
 {
@@ -20,7 +20,7 @@ public class PauseHint : MonoBehaviour
     void Update()
     {
         var cs = ComfortStop.Active;
-        bool show = cs && cs.allowStop && !cs.IsStopped;
+        bool show = cs && cs.joystickStopEnabled && cs.allowStop && !cs.IsStopped;
         float target = show ? 1f : 0f;
         alpha = alpha < 0f ? target : Mathf.MoveTowards(alpha, target, Time.unscaledDeltaTime * 3f);
         if (group) group.alpha = alpha;

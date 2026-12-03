@@ -5124,15 +5124,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030998074, guid: abc00000000013213164848162479499, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.045273
+      value: 19.04
       objectReference: {fileID: 0}
     - target: {fileID: 1030998074, guid: abc00000000013213164848162479499, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -9.50725
+      value: -9.73
       objectReference: {fileID: 0}
     - target: {fileID: 1030998074, guid: abc00000000013213164848162479499, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 97.875885
+      value: 97.85
       objectReference: {fileID: 0}
     - target: {fileID: 1030998074, guid: abc00000000013213164848162479499, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20992,7 +20992,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 100
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -23781,12 +23781,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpoSession
   sessionDuration: 300
+  tutorialEnabled: 0
+  welcomeDuration: 3
   startDirectly: 0
   endScreenDuration: 25
   tutorialSpeedFactor: 0.5
   stepTimeout: 8
   mapScreenMin: 5
   tutorialPlatformMotion: 1
+  joystickPauseButton: 1
+  joystickRecenterButton: 1
   submarine: {fileID: 829839761}
   fauna: {fileID: 715234895}
   minimap: {fileID: 1133913181}
@@ -56147,7 +56151,7 @@ MonoBehaviour:
   enablePlatform: 1
   pitchScale: 1
   rollScale: 1
-  maxTiltDeg: 17
+  maxTiltDeg: 16
   invertPitch: 0
   invertRoll: 0
   surgeGain: 3
@@ -56185,7 +56189,7 @@ MonoBehaviour:
   warningLights:
   - {fileID: 1681296315}
   warningRenderers: []
-  emissionIntensity: 3
+  emissionIntensity: 10
   alarmSource: {fileID: 77933017}
   ignoreWaterSurface: 1
   waterSurfaceY: 58.8
@@ -58253,7 +58257,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1cffe4a7c6a22c44968720da8265271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComfortStop
-  stopButtonName: trigger
+  stopButtonName: button3
+  joystickStopEnabled: 1
   holdToStop: 0.5
   holdToResume: 2
   operatorKey: 94
@@ -58274,7 +58279,8 @@ MonoBehaviour:
   panelWidth: 0.9
   panelColor: {r: 0.07, g: 0.14, b: 0.22, a: 1}
   textColor: {r: 0.88, g: 0.95, b: 1, a: 1}
-  stopMessage: "Exp\xE9rience en pause\n\nRespirez calmement.\nVous pouvez retirer le casque.\n\nPour reprendre : maintenez le bouton du pouce 2 secondes."
+  stopMessage: "<size=52><b>Exp\xE9rience en pause</b></size>\n\nRespirez calmement.\nVous pouvez retirer le casque.\n\n<size=28>Pour reprendre : maintenez le bouton orange 2 secondes.</size>"
+  operatorOnlyMessage: "<size=52><b>Exp\xE9rience en pause</b></size>\n\nRespirez calmement.\nVous pouvez retirer le casque.\n\n<size=28>La plong\xE9e reprendra dans un instant.</size>"
 --- !u!4 &868155580
 Transform:
   m_ObjectHideFlags: 0
@@ -77759,7 +77765,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -27.72786
+      value: -23.61
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalPosition.y
@@ -77767,7 +77773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.9061341
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalRotation.w
@@ -78005,15 +78011,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -26.125648
+      value: -25.01
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -24.709198
+      value: -24.71
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.6540394
+      value: 5.09
       objectReference: {fileID: 0}
     - target: {fileID: 1030996581, guid: abc00000000001927085584903415430, type: 3}
       propertyPath: m_LocalRotation.w
@@ -79399,7 +79405,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030997208, guid: abc00000000009171273957525859565, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -27.979809
+      value: -25.06
       objectReference: {fileID: 0}
     - target: {fileID: 1030997208, guid: abc00000000009171273957525859565, type: 3}
       propertyPath: m_LocalPosition.y
@@ -79407,7 +79413,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030997208, guid: abc00000000009171273957525859565, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.5116773
+      value: 5.59
       objectReference: {fileID: 0}
     - target: {fileID: 1030997208, guid: abc00000000009171273957525859565, type: 3}
       propertyPath: m_LocalRotation.w
@@ -155938,15 +155944,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030994784, guid: abc00000000009895849823289771318, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -23.602371
+      value: -23.52
       objectReference: {fileID: 0}
     - target: {fileID: 1030994784, guid: abc00000000009895849823289771318, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.4951534
+      value: -5.59
       objectReference: {fileID: 0}
     - target: {fileID: 1030994784, guid: abc00000000009895849823289771318, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 112.36014
+      value: 111.96
       objectReference: {fileID: 0}
     - target: {fileID: 1030994784, guid: abc00000000009895849823289771318, type: 3}
       propertyPath: m_LocalRotation.w
@@ -159243,7 +159249,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "PAUSE : maintenir la g\xE2chette"
+  m_Text: 'PAUSE : bouton orange'
 --- !u!222 &1097314671
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -159587,8 +159593,11 @@ MonoBehaviour:
   glowColor: {r: 0.55, g: 1.8700001, b: 2.2, a: 2.2}
   buttonSpeed: 22
   pauseHintGlow: 1
-  pauseControl: trigger
+  pauseControl: button3
   pauseHintColor: {r: 1.6, g: 0.88000005, b: 0.16000001, a: 1.6}
+  recenterHintGlow: 1
+  recenterControl: button4
+  recenterHintColor: {r: 0.27, g: 0.80999994, b: 1.8, a: 1.8}
   hat: {fileID: 1743253935}
   hatTravel: 0.04
   hatGlow:
@@ -170701,15 +170710,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030994765, guid: abc00000000003397568734617936669, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.744215
+      value: -9.83
       objectReference: {fileID: 0}
     - target: {fileID: 1030994765, guid: abc00000000003397568734617936669, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -17.154432
+      value: -17.85
       objectReference: {fileID: 0}
     - target: {fileID: 1030994765, guid: abc00000000003397568734617936669, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 155.99338
+      value: 156.26
       objectReference: {fileID: 0}
     - target: {fileID: 1030994765, guid: abc00000000003397568734617936669, type: 3}
       propertyPath: m_LocalRotation.w
@@ -185293,7 +185302,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6762909906458486358, guid: 6d3b6fa7ced7e0249bb3beb8dd9edcdf, type: 3}
       propertyPath: recenterButtonName
-      value: button2
+      value: button4
       objectReference: {fileID: 0}
     - target: {fileID: 6834860112721191282, guid: 6d3b6fa7ced7e0249bb3beb8dd9edcdf, type: 3}
       propertyPath: m_Interpolate
@@ -194790,6 +194799,7 @@ MonoBehaviour:
   throttlePivot: {fileID: 671651192}
   trigger: {fileID: 1538867921}
   thumbButton: {fileID: 1754100794}
+  recenterButton: {fileID: 582641779}
   gripRenderers:
   - {fileID: 1963991671}
   - {fileID: 1021273358}
@@ -194801,11 +194811,14 @@ MonoBehaviour:
   - {fileID: 1601703450}
   thumbRenderers:
   - {fileID: 1258368081}
+  recenterRenderers:
+  - {fileID: 582641780}
   playerViewYaw: -35.46988
   sideViewYaw: -90
   throttleTravel: {x: -0.44, y: 0, z: 0}
   highlight: {r: 1, g: 0.55, b: 0.1, a: 1}
   success: {r: 0.25, g: 1, b: 0.45, a: 1}
+  recenterColor: {r: 0.15, g: 0.45, b: 1, a: 1}
   demo: 0
 --- !u!1001 &1598503397
 PrefabInstance:
@@ -201064,7 +201077,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0, b: 0, a: 1}
-  m_Intensity: 1
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -249998,6 +250011,17 @@ MonoBehaviour:
   - {x: -0.14675364, y: -0.47733587, z: 0.52632093, w: 0.6881861}
   - {x: 0.43971422, y: -0.094645396, z: -0.12769984, w: 0.88396066}
   - {x: 0.40232125, y: -0.34560066, z: 0.09242602, w: 0.84270704}
+  pauseButton: button3
+  pauseSpeed: 5
+  thumbLift:
+  - {x: -0.11549421, y: -0.4805633, z: 0.53382707, w: 0.6861113}
+  - {x: 0.3124727, y: -0.04896049, z: -0.14806706, w: 0.9370378}
+  - {x: -0.06245911, y: -0.033458926, z: -0.00729134, w: 0.99745995}
+  thumbTop:
+  - {x: -0.16316545, y: -0.48326373, z: 0.51479053, w: 0.68907475}
+  - {x: 0.33176658, y: -0.045143474, z: -0.14367451, w: 0.9312629}
+  - {x: 0.20848443, y: -0.106201306, z: -0.0031465802, w: 0.97223747}
+  handSlide: {x: 0.00000032037497, y: 0.021000408, z: -0.0000012824312}
 --- !u!4 &8044749152052570587
 Transform:
   m_ObjectHideFlags: 0

@@ -48,8 +48,12 @@ public class JoystickMirror : MonoBehaviour
     [Tooltip("Vitesse d'enfoncement.")] public float buttonSpeed = 22f;
     [Tooltip("Le bouton de pause garde une légère lueur orange tant que la pause est possible.")]
     public bool pauseHintGlow = true;
-    public string pauseControl = "trigger";
+    public string pauseControl = "button3";
     public Color pauseHintColor = new Color(1f, 0.55f, 0.1f) * 1.6f;
+    [Tooltip("Le bouton de recentrage de la vue garde une légère lueur bleue (plus forte pendant l'étape du tutoriel).")]
+    public bool recenterHintGlow = true;
+    public string recenterControl = "button4";
+    public Color recenterHintColor = new Color(0.15f, 0.45f, 1f) * 1.8f;
 
     [Header("Chapeau chinois")]
     public Transform hat;
@@ -168,12 +172,20 @@ public class JoystickMirror : MonoBehaviour
             {
                 var cs = ComfortStop.Active;
                 string pc = cs && !string.IsNullOrEmpty(cs.stopButtonName) ? cs.stopButtonName : pauseControl;
-                if (cs && cs.allowStop && !cs.IsStopped && b.control == pc)
+                if (cs && cs.joystickStopEnabled && cs.allowStop && !cs.IsStopped && b.control == pc)
                 {
                     float breath = 0.5f + 0.5f * Mathf.Sin(Time.time * 1.7f);
                     Glow(b.glow, 0.12f + 0.18f * breath, pauseHintColor);
                     continue;
                 }
+            }
+            // bouton de recentrage : lueur bleue (plus forte quand le tutoriel demande d'appuyer dessus)
+            if (recenterHintGlow && b.t < 0.02f && !previewing && b.control == RecenterName() && (!controller || controller.joystickRecenterEnabled))
+            {
+                bool callout = TutorialStick.RecenterDemoActive;
+                float breath = 0.5f + 0.5f * Mathf.Sin(Time.time * (callout ? 5f : 1.7f));
+                Glow(b.glow, callout ? 0.35f + 0.65f * breath : 0.12f + 0.18f * breath, recenterHintColor);
+                continue;
             }
             Glow(b.glow, b.t);
         }
@@ -202,6 +214,21 @@ public class JoystickMirror : MonoBehaviour
     }
 
     void Glow(Renderer[] rs, float t) => Glow(rs, t, glowColor);
+
+    string RecenterName() => controller && !string.IsNullOrEmpty(controller.recenterButtonName) ? controller.recenterButtonName : recenterControl;
+
+    /// <summary>Éditeur (rendus de contrôle) : allume le bouton de pause en orange et celui de recentrage en bleu.</summary>
+    public void PreviewHintGlows(bool on)
+    {
+        if (mpb == null) mpb = new MaterialPropertyBlock();
+        var cs = FindAnyObjectByType<ComfortStop>(FindObjectsInactive.Include);
+        string pc = cs && !string.IsNullOrEmpty(cs.stopButtonName) ? cs.stopButtonName : pauseControl;
+        foreach (var b in buttons)
+        {
+            if (b.control == pc) Glow(b.glow, on ? 0.3f : 0f, pauseHintColor);
+            else if (b.control == RecenterName()) Glow(b.glow, on ? 0.3f : 0f, recenterHintColor);
+        }
+    }
 
     void Glow(Renderer[] rs, float t, Color color)
     {

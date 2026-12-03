@@ -12,7 +12,8 @@ using UnityEngine.UI;
 ///
 /// Opérateur (clavier du PC) :
 ///   Espace = lancer une session · F3 = passer le tutoriel · F4 = terminer la session
-///   + / − = durée de session (par pas de 30 s, mémorisée) · F1 = pause (ComfortStop) · R = recentrer
+///   T = activer / désactiver le tutoriel (mémorisé) : désactivé, on passe de « Bienvenue » directement à la carte
+///   + / − = durée de session (par pas de 30 s, mémorisée) · F1 = pause (ComfortStop) · C (ou R) = recentrer la vue
 /// L'état et le temps restant sont affichés sur l'écran du PC (pas dans le casque).
 /// </summary>
 public class ExpoSession : MonoBehaviour
@@ -22,6 +23,11 @@ public class ExpoSession : MonoBehaviour
     [Header("Session")]
     [Tooltip("Durée totale d'une session (s), tutoriel compris. Modifiable avec + / − pendant l'expo.")]
     public float sessionDuration = 300f;
+    [Tooltip("Tutoriel de prise en main (recentrage, gaz, virages, plongée). Décoché : Bienvenue → carte → exploration. " +
+             "L'écran « regardez la carte » est toujours montré. Basculable avec la touche T pendant l'expo (choix mémorisé).")]
+    public bool tutorialEnabled = true;
+    [Tooltip("Durée de l'écran « Bienvenue à bord » (installation du joueur) avant le tutoriel ou la carte (s).")]
+    [Min(1f)] public float welcomeDuration = 4f;
     [Tooltip("Démarrer directement une session au lancement (pratique pour tester).")]
     public bool startDirectly = false;
     [Tooltip("Retour automatique à l'attente après l'écran de fin (s).")]
@@ -34,6 +40,12 @@ public class ExpoSession : MonoBehaviour
     public float mapScreenMin = 5f;
     [Tooltip("Mouvements de la plateforme pendant le tutoriel (0 = immobile, 1 = normal) : le siège suit doucement l'inclinaison du sous-marin.")]
     [Range(0f, 1f)] public float tutorialPlatformMotion = 0.3f;
+
+    [Header("Boutons du joystick")]
+    [Tooltip("Bouton orange (3) : pause. Décoché, le joueur ne peut plus mettre en pause : seule la touche F1 de l'opérateur le fait.")]
+    public bool joystickPauseButton = true;
+    [Tooltip("Bouton bleu (4) : recentrage de la vue. Décoché, seul l'opérateur recentre (touche C) et l'étape « recentrer » du tutoriel est sautée.")]
+    public bool joystickRecenterButton = true;
 
     [Header("Références")]
     public SubmarineController submarine;
@@ -97,6 +109,7 @@ public class ExpoSession : MonoBehaviour
     static readonly Color DotOn = new Color(1f, 0.6f, 0.15f, 1f);
     static readonly Color DotDone = new Color(0.3f, 1f, 0.5f, 1f);
     const string PrefKey = "SousMarin.DureeSession";
+    const string TutoKey = "SousMarin.Tutoriel";
 
     void Awake()
     {
@@ -105,6 +118,7 @@ public class ExpoSession : MonoBehaviour
         if (!minimap) minimap = FindAnyObjectByType<CockpitMinimap>();
         if (!comfortStop) comfortStop = FindAnyObjectByType<ComfortStop>();
         if (PlayerPrefs.HasKey(PrefKey)) sessionDuration = Mathf.Clamp(PlayerPrefs.GetFloat(PrefKey), 60f, 1800f);
+        if (PlayerPrefs.HasKey(TutoKey)) tutorialEnabled = PlayerPrefs.GetInt(TutoKey) != 0;
         if (submarine)
         {
             rb = submarine.GetComponent<Rigidbody>();
@@ -127,7 +141,7 @@ public class ExpoSession : MonoBehaviour
         steps = new[]
         {
             // 1) d'abord se replacer : avec le casque, on est souvent décalé dans le cockpit
-            new Step { demo = TutorialStick.Demo.Thumb, instruction = "Regardez droit devant,\npuis appuyez sur le bouton\ngris sous votre pouce", hint = "Calez bien votre dos contre le siège.\nVotre vue se recentre dans le cockpit.",
+            new Step { demo = TutorialStick.Demo.Recenter, instruction = "Regardez droit devant,\npuis appuyez sur le bouton\nbleu en haut du manche", hint = "Le bouton de droite, le plus proche de vous.\nVotre vue se recentre dans le cockpit.",
                        done = () => submarine && submarine.RecenterPressedThisFrame, timeout = 15f },
             new Step { demo = TutorialStick.Demo.Throttle, instruction = "Poussez la manette des gaz\nvers la gauche", hint = "C'est le petit levier à l'arrière du socle,\njuste sous votre main. Le sous-marin avance.",
                        done = () => submarine && submarine.ThrottleInput > 0.35f },
@@ -162,6 +176,10 @@ public class ExpoSession : MonoBehaviour
     void Update()
     {
         // ---- pause confort : l'horloge de la session s'arrête, rien n'avance tant qu'on est en pause
+        // options des boutons du joystick (modifiables en direct dans l'Inspector)
+        if (comfortStop) comfortStop.joystickStopEnabled = joystickPauseButton;
+        if (submarine) submarine.joystickRecenterEnabled = joystickRecenterButton;
+
         bool paused = Paused;
         if (paused) { if (pauseBegan < 0f) pauseBegan = Time.time; }
         else if (pauseBegan >= 0f) { pausedTotal += Time.time - pauseBegan; pauseBegan = -1f; }
@@ -172,6 +190,8 @@ public class ExpoSession : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null)
         {
+            // C = recentrer la vue du joueur dans le cockpit (à tout moment, même en pause)
+            if (kb.cKey.wasPressedThisFrame && submarine) submarine.RecenterFromOperator();
             if (paused)
             {
                 // F4 pendant une pause : on sort proprement de la pause, puis écran de fin
@@ -181,6 +201,7 @@ public class ExpoSession : MonoBehaviour
             if (kb.spaceKey.wasPressedThisFrame) StartSession();
             if (kb.f3Key.wasPressedThisFrame && (Current == State.Bienvenue || Current == State.Tutoriel)) Enter(State.Mission);
             if (kb.f4Key.wasPressedThisFrame) { if (Current == State.Fin) Enter(State.Attente); else if (Current != State.Attente) Enter(State.Fin); }
+            if (kb.tKey.wasPressedThisFrame) SetTutorial(!tutorialEnabled);
             if (kb.numpadPlusKey.wasPressedThisFrame || kb.equalsKey.wasPressedThisFrame) SetDuration(sessionDuration + 30f);
             if (kb.numpadMinusKey.wasPressedThisFrame || kb.minusKey.wasPressedThisFrame) SetDuration(sessionDuration - 30f);
         }
@@ -190,7 +211,7 @@ public class ExpoSession : MonoBehaviour
         switch (Current)
         {
             case State.Bienvenue:
-                if (inState > 4f) Enter(State.Tutoriel);
+                if (inState > welcomeDuration) Enter(tutorialEnabled ? State.Tutoriel : State.Mission);
                 break;
             case State.Tutoriel:
                 UpdateTutorial();
@@ -223,6 +244,15 @@ public class ExpoSession : MonoBehaviour
             ComfortStop.MotionScale = Mathf.MoveTowards(ComfortStop.MotionScale, motionTarget, Time.deltaTime / 2f);
 
         UpdateLegend();
+    }
+
+    /// <summary>Active / désactive le tutoriel (mémorisé). Désactivé en plein tutoriel : on passe tout de suite à la carte.</summary>
+    public void SetTutorial(bool on)
+    {
+        tutorialEnabled = on;
+        PlayerPrefs.SetInt(TutoKey, on ? 1 : 0);
+        PlayerPrefs.Save();
+        if (!on && Current == State.Tutoriel) Enter(State.Mission);
     }
 
     void SetDuration(float d)
@@ -264,7 +294,9 @@ public class ExpoSession : MonoBehaviour
                 Hold();                                   // immobile : les commandes répondent, le sous-marin ne bouge pas
                 if (guide) guide.SetMode(MapGuide.Mode.Off);
                 if (submarine) submarine.RecenterView();
-                Show("BIENVENUE À BORD", "", "Vous êtes le pilote\nde ce sous-marin", "Suivez les instructions pour prendre les commandes.", "", TutorialStick.Demo.Idle, -1);
+                Show("BIENVENUE À BORD", "", "Vous êtes le pilote\nde ce sous-marin",
+                     tutorialEnabled ? "Suivez les instructions pour prendre les commandes." : "Installez-vous et regardez droit devant vous.",
+                     "", TutorialStick.Demo.Idle, -1);
                 break;
             case State.Tutoriel:
                 BeginStep(0);
@@ -302,11 +334,17 @@ public class ExpoSession : MonoBehaviour
         }
     }
 
+    // étape « recentrer » sautée quand le bouton du joystick est désactivé (c'est l'opérateur qui recentre)
+    int StepOffset => !joystickRecenterButton && steps != null && steps.Length > 0 && steps[0].demo == TutorialStick.Demo.Recenter ? 1 : 0;
+
     void BeginStep(int i)
     {
+        if (i < StepOffset) i = StepOffset;
+        if (i >= steps.Length) { Enter(State.Mission); return; }
         step = i; stepStart = Now; stepDoneAt = -1f; stepTimedOut = false;
         var st = steps[i];
-        Show("PRISE EN MAIN", $"ÉTAPE {i + 1} / {steps.Length}", st.instruction, st.hint, "", st.demo, i);
+        int off = StepOffset;
+        Show("PRISE EN MAIN", $"ÉTAPE {i + 1 - off} / {steps.Length - off}", st.instruction, st.hint, "", st.demo, i - off);
     }
 
     void UpdateTutorial()
@@ -321,13 +359,13 @@ public class ExpoSession : MonoBehaviour
                 stepDoneAt = Now;
                 if (statusText) { statusText.text = "Bravo !"; statusText.color = DotDone; }
                 if (stick) stick.FlashSuccess();
-                MarkDot(step, DotDone);
+                MarkDot(step - StepOffset, DotDone);
             }
             else if (t > (st.infoOnly ? 4.5f : (st.timeout > 0f ? st.timeout : stepTimeout)))
             {
                 stepDoneAt = Now; stepTimedOut = true;
                 if (statusText && !st.infoOnly) { statusText.text = "On continue !"; statusText.color = Color.white; }
-                MarkDot(step, st.infoOnly ? DotDone : DotIdle * 1.6f);
+                MarkDot(step - StepOffset, st.infoOnly ? DotDone : DotIdle * 1.6f);
             }
         }
         else if (Now - stepDoneAt > (stepTimedOut ? 0.7f : 1.1f))
@@ -422,7 +460,7 @@ public class ExpoSession : MonoBehaviour
             for (int i = 0; i < stepDots.Length; i++)
             {
                 if (!stepDots[i]) continue;
-                stepDots[i].gameObject.SetActive(Current == State.Tutoriel && steps != null && i < steps.Length);
+                stepDots[i].gameObject.SetActive(Current == State.Tutoriel && steps != null && i < steps.Length - StepOffset);
                 if (Current == State.Tutoriel)
                     stepDots[i].color = i < activeDot ? stepDots[i].color : (i == activeDot ? DotOn : DotIdle);
             }
@@ -508,11 +546,13 @@ public class ExpoSession : MonoBehaviour
     {
         if (box == null) box = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.UpperLeft, padding = new RectOffset(12, 12, 10, 10) };
         int s = Mathf.CeilToInt(Remaining), d = Mathf.RoundToInt(sessionDuration);
-        string etat = Current == State.Tutoriel ? $"Tutoriel (étape {step + 1}/{steps.Length})" : Current.ToString();
+        string etat = Current == State.Tutoriel ? $"Tutoriel (étape {step + 1 - StepOffset}/{steps.Length - StepOffset})" : Current.ToString();
         string txt = $"SESSION : {etat}\n" +
                      (Current != State.Attente && Current != State.Fin ? $"Temps restant : {s / 60}:{s % 60:00}    Zones : {Discovered}/{TotalZones}\n" : "\n") +
-                     $"Durée de session : {d / 60}:{d % 60:00}\n\n" +
-                     "Espace : lancer   F3 : passer le tutoriel   F4 : terminer\n+ / − : durée (30 s)   F1 : pause (pendant la plongée)   R : recentrer";
-        GUI.Box(new Rect(10, 10, 520, 150), txt, box);
+                     $"Durée de session : {d / 60}:{d % 60:00}\n" +
+                     $"Tutoriel : {(tutorialEnabled ? "ACTIVÉ" : "DÉSACTIVÉ (Bienvenue → carte → plongée)")}\n" +
+                     $"Joystick : pause {(joystickPauseButton ? "OUI" : "NON")}    recentrage {(joystickRecenterButton ? "OUI" : "NON")}\n\n" +
+                     "Espace : lancer   F3 : passer le tutoriel   F4 : terminer\n+ / − : durée (30 s)   T : tutoriel oui / non\nF1 : pause (pendant la plongée)   C : recentrer la vue";
+        GUI.Box(new Rect(10, 10, 560, 210), txt, box);
     }
 }
